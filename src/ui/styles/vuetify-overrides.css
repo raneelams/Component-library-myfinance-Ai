@@ -55,7 +55,7 @@
 .v-switch .v-selection-control--dirty .v-switch__track{background:var(--mf-primary-600)}
 /* ---- Overlays ---- */
 .v-dialog .v-overlay__content>.v-card{border-radius:var(--mf-r-2xl)}
-.v-bottom-sheet .v-overlay__content>.v-card{border-radius:var(--mf-r-2xl) var(--mf-r-2xl) 0 0}
+.v-bottom-sheet .v-overlay__content>.v-card{border-radius:28px 28px 0 0}
 .v-snackbar .v-snackbar__wrapper{background:#0F172A;color:#F1F5F9;border-radius:var(--mf-r-lg);box-shadow:var(--mf-shadow-lg);font-family:var(--mf-font);margin-bottom:calc(var(--mf-nav-h) + 16px)}
 @media(prefers-reduced-motion:reduce){.v-btn,.v-card,.v-chip{transition:none}}
 
@@ -91,3 +91,5 @@
 .v-btn.mf-btn:focus-visible{outline:2px solid var(--mf-primary-500);outline-offset:2px}
 .v-btn.mf-btn.v-btn--disabled{opacity:.45;box-shadow:none}
 .v-btn.mf-btn .v-btn__content{gap:8px}
+
+.v-btn.mf-btn.is-loading{opacity:1} /* loading stays solid like design; disabled fade is for disabled only */
