@@ -1,7 +1,7 @@
 /* Hover = colour/shadow only, zero layout movement (no translateY lift). Pressed scale .98 is :active only. */
 /* Framework-agnostic MyFinance classes. Interaction states are the point of this file. */
 .mf-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--mf-btn-h);min-height:var(--mf-btn-h);padding:0 22px;border-radius:var(--mf-r-lg);border:1.5px solid transparent;font:700 15px/1 var(--mf-font);letter-spacing:0;text-transform:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background var(--mf-dur) var(--mf-ease),transform 100ms var(--mf-ease),box-shadow var(--mf-dur) var(--mf-ease),border-color var(--mf-dur)}
-.mf-btn--block{width:100%}.mf-btn--sm{height:48px;min-height:48px;padding:0 16px;font-size:13.5px}
+.mf-btn--block{width:100%}.mf-btn--xs{height:40px;min-height:40px;padding:0 14px;font-size:13px;border-radius:12px}.mf-btn--sm{height:48px;min-height:48px;padding:0 16px;font-size:13.5px}.mf-btn--lg{height:56px;min-height:56px}
 .mf-btn--primary{background:var(--mf-primary-600);color:#fff;box-shadow:var(--mf-shadow-primary)}
 .mf-btn--secondary{background:var(--mf-primary-50);color:var(--mf-primary-700);border-color:var(--mf-primary-100)}
 .mf-btn--outline{background:var(--mf-surface);color:var(--mf-text);border-color:var(--mf-border)}
@@ -28,7 +28,7 @@
 @keyframes mf-spin{to{transform:rotate(360deg)}}
 .mf-btn--icon{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:var(--mf-surface);border-color:var(--mf-border);color:var(--mf-text-2)}
 @media(hover:hover){.mf-btn:hover{transform:none}.mf-btn--icon:not(:disabled):hover{background:var(--mf-surface-3);color:var(--mf-text)}}
-.mf-fab{width:56px;height:56px;border-radius:var(--mf-r-full);background:var(--mf-primary-600);color:#fff;border:0;box-shadow:var(--mf-shadow-primary);display:grid;place-items:center;cursor:pointer;transition:transform 100ms,background var(--mf-dur)}
+.mf-fab{width:60px;height:60px;border-radius:20px;background:var(--mf-primary-600);color:#fff;border:0;box-shadow:var(--mf-shadow-primary);display:grid;place-items:center;cursor:pointer;transition:transform 100ms,background var(--mf-dur)}
 @media(hover:hover){.mf-fab:not(:disabled):hover{background:var(--mf-primary-700);transform:none}}
 .mf-fab:not(:disabled):active{transform:scale(.94);background:var(--mf-primary-800)}
 .mf-card{background:var(--mf-surface);border:1px solid var(--mf-border);border-radius:var(--mf-r-xl);padding:18px;box-shadow:var(--mf-shadow-sm);transition:box-shadow var(--mf-dur),transform var(--mf-dur)}
