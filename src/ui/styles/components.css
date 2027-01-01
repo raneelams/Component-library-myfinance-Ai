@@ -99,6 +99,29 @@
 .mf-field__hint{font:600 12px var(--mf-font);color:var(--mf-text-3)}
 .mf-field__error{font:700 12px var(--mf-font);color:var(--mf-expense)}
 .mf-field__ok{font:700 12px var(--mf-font);color:var(--mf-income)}
+/* 07 input states: semantic border + message with icon under the field */
+.mf-input.is-success{border-color:var(--mf-success)}
+.mf-input.is-warning{border-color:var(--mf-warning)}
+.mf-input.is-error:focus{border-color:var(--mf-error);box-shadow:0 0 0 3px var(--mf-error-bg)}
+.mf-input.is-success:focus{border-color:var(--mf-success);box-shadow:0 0 0 3px var(--mf-success-bg)}
+.mf-input.is-warning:focus{border-color:var(--mf-warning);box-shadow:0 0 0 3px var(--mf-warning-bg)}
+.mf-field__msg{display:flex;align-items:center;gap:6px;font:600 13px var(--mf-font)}
+.mf-field__msg.is-error{color:var(--mf-error)}
+.mf-field__msg.is-success{color:var(--mf-success)}
+.mf-field__msg.is-warning{color:var(--mf-warning)}
+.mf-input-wrap{position:relative;display:block}
+.mf-input-wrap .mf-input.has-prefix{padding-left:44px}
+.mf-input-wrap .mf-input.has-suffix{padding-right:52px}
+.mf-input-wrap__icon{position:absolute;top:50%;transform:translateY(-50%);color:var(--mf-text-3);pointer-events:none}
+.mf-input-wrap__icon--prefix{left:16px}
+.mf-input-wrap__icon--suffix{right:16px}
+.mf-input-wrap__eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;
+  display:grid;place-items:center;border:0;border-radius:12px;background:transparent;cursor:pointer;color:var(--mf-text-2)}
+.mf-input-wrap__eye:hover{background:var(--mf-surface-2);color:var(--mf-text)}
+.mf-input-wrap__eye:focus-visible{outline:none;box-shadow:0 0 0 3px var(--mf-primary-100)}
+.mf-input-wrap__eye:disabled{cursor:not-allowed;opacity:.45}
+.mf-input-wrap.is-disabled{cursor:not-allowed}
+.mf-input:disabled{cursor:not-allowed;-webkit-text-fill-color:var(--mf-text-3);opacity:1}
 .mf-input--amount{height:66px;font:800 28px var(--mf-font);font-variant-numeric:tabular-nums}
 textarea.mf-input{height:auto;min-height:96px;padding:14px 16px;resize:vertical}
 .mf-segmented{display:grid;grid-auto-flow:column;gap:4px;padding:4px;border-radius:14px;background:var(--mf-surface-3)}

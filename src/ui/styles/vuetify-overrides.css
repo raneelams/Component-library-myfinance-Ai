@@ -37,6 +37,13 @@
 .v-field--focused .v-field__outline{color:var(--mf-primary-500)}
 .v-field--focused{box-shadow:0 0 0 3px var(--mf-primary-100)}
 .v-input--error .v-field--focused{box-shadow:0 0 0 3px var(--mf-expense-bg)}
+/* Input states (section 07): semantic border kept on focus, ring in same colour.
+   Add mf-field--success / mf-field--warning to a v-text-field for these states. */
+.v-text-field.mf-field--success .v-field__outline{color:var(--mf-success)}
+.v-text-field.mf-field--success .v-field--focused{box-shadow:0 0 0 3px var(--mf-success-bg)}
+.v-text-field.mf-field--warning .v-field__outline{color:var(--mf-warning)}
+.v-text-field.mf-field--warning .v-field--focused{box-shadow:0 0 0 3px var(--mf-warning-bg)}
+.v-input--disabled .v-field{cursor:not-allowed}
 /* ---- Lists ---- */
 .v-list{background:transparent;font-family:var(--mf-font)}
 .v-list-item{min-height:64px;border-radius:var(--mf-r-md)}

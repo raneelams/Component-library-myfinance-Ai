@@ -10,6 +10,8 @@ import { MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, Mf
 const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), sheet=ref(false)
 const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
 const chip=ref('All')
+// 07 input states (design-system screenshot values)
+const budget=ref('₹0'), upi=ref('ramesh@okhdfc'), savingsTarget=ref('₹45,000'), pin=ref('12345678')
 // 07 date fields — sample "today" anchor 28 Dec 2026 (design-system sample data)
 const TODAY = '2026-12-28'
 const txnDate = ref(TODAY), emptyDate = ref(''), dueDate = ref('2027-01-01')
@@ -103,6 +105,20 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <div class="row"><MfStepper v-model="step"/>
    <MfChip v-for="c in ['All','Income','Expenses']" :key="c" :selected="chip===c" @click="chip=c">{{c}}</MfChip></div>
   <MfCategoryGrid v-model="cat" :categories="cats"/></div></div>
+ <div style="margin-top:26px;max-width:560px">
+  <h3 style="font:800 20px var(--mf-font);margin:0;letter-spacing:-.02em">Input states
+   <span class="anno" style="font:600 13px var(--mf-mono);color:var(--mf-text-3)">error · success · disabled · password</span></h3>
+  <p class="desc" style="margin:8px 0 18px">Validation messages sit under the field with an icon; the field border carries the semantic colour.</p>
+  <div style="display:flex;flex-direction:column;gap:18px">
+   <MfTextField v-model="budget" label="Monthly budget" state="error" inputmode="decimal"
+    message="Budget must be at least ₹100."/>
+   <MfTextField v-model="upi" label="UPI ID" state="success"
+    message="Verified — Ramesh Neelamsetti"/>
+   <MfTextField v-model="savingsTarget" label="Savings target" state="warning" inputmode="decimal"
+    message="That's 52% of income — ambitious but doable."/>
+   <MfTextField v-model="pin" label="App PIN / Password" type="password" password-toggle prefix-icon="lock"/>
+   <MfTextField :model-value="'HDFC Bank ••••4821'" label="Account (locked)" disabled/>
+  </div></div>
  <div class="lbl" style="margin-top:22px">Date fields · calendar popover radius 20 · sample “today” 28 Dec 2026</div>
  <p class="desc">Same 54px / radius-16 input shell. Tap a field — calendar opens, selected day is indigo, today is ringed. Disabled = 45% opacity, not clickable.</p>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
