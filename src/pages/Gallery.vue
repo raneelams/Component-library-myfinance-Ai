@@ -12,7 +12,7 @@ const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=r
 const chip=ref('All')
 // 07 input states (design-system screenshot values)
 const budget=ref('₹0'), upi=ref('ramesh@okhdfc'), savingsTarget=ref('₹45,000'), pin=ref('12345678')
-// 07 date fields — sample "today" anchor 28 Dec 2026 (design-system sample data)
+// 07 date fields / 08 month + range selectors — sample "today" anchor 28 Dec 2026 (design-system sample data)
 const TODAY = '2026-12-28'
 const txnDate = ref(TODAY), emptyDate = ref(''), dueDate = ref('2027-01-01')
 const month = ref('2026-12')
@@ -92,20 +92,12 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <MfIconButton icon="pencil" label="Edit"/><MfIconButton icon="more" label="More"/>
   <span style="padding-top:28px"><MfFab centre/></span><MfAvatar name="Ramesh"/><MfBadge :count="3"/></div></section>
 
-<section class="spec"><h2><span class="no">07–08</span>Inputs &amp; selectors <span class="anno">input height 54 · radius 16 · 16px text (no iOS zoom)</span></h2>
- <p class="desc">Indigo focus ring, error = red border + message, labels always visible.</p>
+<section class="spec" id="inputs"><h2><span class="no">07</span>Input fields <span class="anno">input height 54 · radius 16 · 16px text (no iOS zoom)</span></h2>
+ <p class="desc">Fields you type or pick a value into. Indigo focus ring, error = red border + message, labels always visible.</p>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
   <MfAmountField v-model="amt"/><MfTextField v-model="name" label="Merchant"/>
-  <MfSearchField v-model="q"/>
-  <MfSelect label="Paid from" v-model="acct" :options="[{value:'hdfc',label:'HDFC Bank ····4821'},{value:'sbi',label:'SBI Savings ····9034'}]"/></div>
- <div style="display:flex;flex-direction:column;gap:16px">
-  <MfSegmentedControl v-model="seg" :options="['Expense','Income','Transfer'].map(v=>({value:v,label:v}))"/>
-  <div class="row" style="justify-content:space-between"><span class="mf-body-sm">Budget alerts</span><MfSwitch v-model="sw" label="Budget alerts"/></div>
-  <MfRadioCard title="HDFC Bank ····4821" subtitle="Balance ₹98,240" :checked="acct==='hdfc'" @select="acct='hdfc'"/>
-  <div class="row"><MfStepper v-model="step"/>
-   <MfChip v-for="c in ['All','Income','Expenses']" :key="c" :selected="chip===c" @click="chip=c">{{c}}</MfChip></div>
-  <MfCategoryGrid v-model="cat" :categories="cats"/></div></div>
- <div style="margin-top:26px;max-width:560px">
+  <MfSearchField v-model="q"/></div>
+ <div>
   <h3 style="font:800 20px var(--mf-font);margin:0;letter-spacing:-.02em">Input states
    <span class="anno" style="font:600 13px var(--mf-mono);color:var(--mf-text-3)">error · success · disabled · password</span></h3>
   <p class="desc" style="margin:8px 0 18px">Validation messages sit under the field with an icon; the field border carries the semantic colour.</p>
@@ -118,7 +110,7 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
     message="That's 52% of income — ambitious but doable."/>
    <MfTextField v-model="pin" label="App PIN / Password" type="password" password-toggle prefix-icon="lock"/>
    <MfTextField :model-value="'HDFC Bank ••••4821'" label="Account (locked)" disabled/>
-  </div></div>
+  </div></div></div>
  <div class="lbl" style="margin-top:22px">Date fields · calendar popover radius 20 · sample “today” 28 Dec 2026</div>
  <p class="desc">Same 54px / radius-16 input shell. Tap a field — calendar opens, selected day is indigo, today is ringed. Disabled = 45% opacity, not clickable.</p>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
@@ -129,6 +121,26 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
    error="Date can't be in the future"/>
   <MfDateField :model-value="TODAY" label="Locked period" disabled :today="TODAY"/>
  </div><div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+  <div style="width:100%"><div class="lbl">Due date + quick chips</div>
+   <MfDateField v-model="dueDate" label="Payment due date" :today="TODAY" :min="TODAY"/>
+   <div class="row" style="margin-top:10px">
+    <MfChip :selected="dueDate===TODAY" @click="dueDate=TODAY">Today</MfChip>
+    <MfChip :selected="dueDate===addDays(TODAY,1)" @click="dueDate=addDays(TODAY,1)">Tomorrow</MfChip>
+    <MfChip :selected="dueDate==='2027-01-01'" @click="dueDate='2027-01-01'">1 Jan</MfChip></div></div>
+ </div></div>
+</section>
+
+<section class="spec" id="selectors"><h2><span class="no">08</span>Selectors <span class="anno">dropdowns · chips · segmented · switches · month &amp; range</span></h2>
+ <p class="desc">Controls you choose an option from. Selected = indigo fill or ring, never colour alone — check icon or label always confirms.</p>
+ <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
+  <MfSelect label="Paid from" v-model="acct" :options="[{value:'hdfc',label:'HDFC Bank ····4821'},{value:'sbi',label:'SBI Savings ····9034'}]"/>
+  <MfSegmentedControl v-model="seg" :options="['Expense','Income','Transfer'].map(v=>({value:v,label:v}))"/>
+  <div class="row" style="justify-content:space-between"><span class="mf-body-sm">Budget alerts</span><MfSwitch v-model="sw" label="Budget alerts"/></div>
+  <MfRadioCard title="HDFC Bank ····4821" subtitle="Balance ₹98,240" :checked="acct==='hdfc'" @select="acct='hdfc'"/>
+  <div class="row"><MfStepper v-model="step"/>
+   <MfChip v-for="c in ['All','Income','Expenses']" :key="c" :selected="chip===c" @click="chip=c">{{c}}</MfChip></div>
+  <MfCategoryGrid v-model="cat" :categories="cats"/></div>
+ <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
   <div><div class="lbl">Month selector (dashboard pill)</div>
    <MfMonthSelector v-model="month" :sublabel="monthSub()"/>
    <p class="desc" style="margin-top:8px">Try Jan 2027 — empty month, “no data yet”. Oct / Nov 2026 have data.</p></div>
@@ -139,12 +151,6 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
    <MfDateRangeField ref="rangeField" :model-value="range" label="Report period"
     :today="TODAY" @update:model-value="onRange"/>
    <p class="desc" style="margin-top:8px">Last month = 1–30 Nov 2026. Custom: tap start, tap end, Apply.</p></div>
-  <div style="width:100%"><div class="lbl">Due date + quick chips</div>
-   <MfDateField v-model="dueDate" label="Payment due date" :today="TODAY" :min="TODAY"/>
-   <div class="row" style="margin-top:10px">
-    <MfChip :selected="dueDate===TODAY" @click="dueDate=TODAY">Today</MfChip>
-    <MfChip :selected="dueDate===addDays(TODAY,1)" @click="dueDate=addDays(TODAY,1)">Tomorrow</MfChip>
-    <MfChip :selected="dueDate==='2027-01-01'" @click="dueDate='2027-01-01'">1 Jan</MfChip></div></div>
  </div></div>
 </section>
 

@@ -10,8 +10,8 @@ visual-guidance sections ship as tokens + classes + spec (FOUNDATIONS.md).
 | 04 | Spacing — 8-point grid | `--mf-space-1…16` (4/8/12/16/20/24/32/40/48/64), gutter 20, card pad 18, section gap 24; `.mf-stack/.mf-row/.mf-grid-2` |
 | 05 | Border radius (+ Elevation, 3 levels) | `--mf-r-sm…full` 8/12/16/20/24/999; `--mf-shadow-sm/md/lg/primary`; scrim 52% |
 | 06 | Buttons | `MfButton` (primary/secondary/outline/ghost/danger + success/ai classes), `MfFab` (60 centre), `MfIconButton` 44, `MfBadge`, `MfAvatar`; hover/press/focus/disabled/loading in CSS + Vuetify overrides |
-| 07 | Input fields (+ states) | `MfTextField`, `MfAmountField` (66px), `MfSearchField`, `.mf-field/__label/__hint/__error/__ok`, error/success/disabled/password spec |
-| 08 | Dropdowns (+ Selectors: chips, switches, radio cards) | `MfSelect`, `.mf-menu`, `MfChip`, `MfCategoryChip`, `MfSegmentedControl`, `MfSwitch`, `MfRadioCard`, `MfStepper`, `MfCategoryGrid` (4-col 76px tiles) |
+| 07 | Input fields (+ states, date fields) | `MfTextField`, `MfAmountField` (66px), `MfSearchField`, `MfDateField` + `MfCalendar` (54/r16 shell, calendar popover r20), `.mf-field/__label/__hint/__error/__ok`, error/success/warning/disabled/password spec |
+| 08 | Dropdowns / Selectors (chips, switches, radio cards, month & range) | `MfSelect`, `.mf-menu`, `MfChip`, `MfCategoryChip`, `MfSegmentedControl`, `MfSwitch`, `MfRadioCard`, `MfStepper`, `MfCategoryGrid` (4-col 76px tiles), `MfMonthSelector` pill, `MfDateRangeField` + preset chips |
 | 09 | Bottom sheets | `MfBottomSheet` (radius 28 top spec in FOUNDATIONS.md), `.mf-sheet/__handle`, `.mf-scrim` |
 | 10 | Dialogs & confirmation modals | `MfDialog` (≤360, radius 24, danger/success), never stack dialogs |
 | 11 | Cards & list items | `MfCard`, `MfSummaryCard` (hero gradient), `MfAccountCard`, `MfGoalCard`, `MfListItem`, `MfTransactionRow`, `MfSectionHeader`, `.mf-icon-tile` 44/r14, `.mf-divider` |
