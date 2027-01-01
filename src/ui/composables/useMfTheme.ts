@@ -12,5 +12,5 @@ export function useMfTheme(vuetifyTheme?: { global: { name: { value: string } } 
     localStorage.setItem('mf-theme', choice.value)
   }
   watch(choice, apply, { immediate: true })
-  return { choice, toggle: () => (choice.value = choice.value === 'dark' ? 'light' : 'dark'), apply }
+  return { choice, toggle: () => { const dark = choice.value === 'dark' || (choice.value === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); choice.value = dark ? 'light' : 'dark' }, apply }
 }

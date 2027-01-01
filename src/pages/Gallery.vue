@@ -83,7 +83,7 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <MfCategoryGrid v-model="cat" :categories="cats"/></div></div></section>
 
 <section class="spec"><h2><span class="no">09–10</span>Sheets &amp; dialogs</h2>
- <p class="desc">Bottom sheet radius 24 top, handle bar, safe-area padding. Dialogs centred, destructive confirm in red.</p>
+ <p class="desc">Bottom sheet radius 28 top, handle bar, safe-area padding. Dialogs centred, destructive confirm in red.</p>
  <div class="row"><MfButton variant="secondary" @click="sheet=true">Open add-transaction sheet</MfButton>
  <MfButton variant="outline" @click="dlg=true">Open delete dialog</MfButton></div>
  <div v-if="sheet" class="mf-scrim" @click.self="sheet=false" style="display:flex;align-items:flex-end;justify-content:center">
