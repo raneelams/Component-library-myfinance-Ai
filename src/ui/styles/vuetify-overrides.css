@@ -8,7 +8,7 @@
 .v-btn .v-ripple__animation{color:rgba(255,255,255,.35)}  /* ripple tinted, not grey */
 .v-btn--variant-flat.bg-primary,.v-btn.bg-primary{background:var(--mf-primary-600);color:#fff;box-shadow:var(--mf-shadow-primary)}
 @media(hover:hover) and (pointer:fine){
- .v-btn.bg-primary:hover{background:var(--mf-primary-700);transform:translateY(-1px);box-shadow:0 12px 24px rgba(79,70,229,.32)}
+ .v-btn.bg-primary:hover{background:var(--mf-primary-700);transform:none;box-shadow:0 12px 24px rgba(79,70,229,.32)}
  .v-btn--variant-tonal:hover{background:var(--mf-primary-100)}
  .v-btn--variant-outlined:hover{background:var(--mf-surface-2)}
  .v-btn--variant-text:hover{background:var(--mf-primary-50)}
@@ -65,7 +65,7 @@
    radius/padding/font — Vuetify defaults (36px, radius 4-8, uppercase, grey
    overlay) leaked through. These `.v-btn.mf-btn` rules (0,2,0) always win,
    regardless of import order. Do not remove. */
-.v-btn.mf-btn{height:52px;min-height:52px;padding:0 22px;border-radius:16px;
+.v-btn.mf-btn{box-sizing:border-box;height:52px;min-height:52px;padding:0 22px;border-radius:16px;
  font:700 15px/1 var(--mf-font);letter-spacing:0;text-transform:none;border:1.5px solid transparent}
 .v-btn.mf-btn--xs{height:40px;min-height:40px;padding:0 14px;font-size:13px;border-radius:12px}
 .v-btn.mf-btn--sm{height:48px;min-height:48px;padding:0 16px;font-size:13.5px}
@@ -80,11 +80,12 @@
 .v-btn.mf-btn--ai{background:var(--mf-grad-ai);color:#fff;box-shadow:none}
 .v-btn.mf-btn--icon{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:var(--mf-surface);color:var(--mf-text-2);border-color:var(--mf-border)}
 @media(hover:hover) and (pointer:fine){
- .v-btn.mf-btn--primary:hover{background:var(--mf-primary-700);transform:translateY(-1px);box-shadow:0 12px 24px rgba(79,70,229,.32)}
+ .v-btn.mf-btn:hover{transform:none}
+ .v-btn.mf-btn--primary:hover{background:var(--mf-primary-700);transform:none;box-shadow:0 12px 24px rgba(79,70,229,.32)}
  .v-btn.mf-btn--secondary:hover{background:var(--mf-primary-100)}
  .v-btn.mf-btn--outline:hover,.v-btn.mf-btn--icon:hover{background:var(--mf-surface-2)}
  .v-btn.mf-btn--ghost:hover{background:var(--mf-primary-50)}
- .v-btn.mf-btn--danger:hover,.v-btn.mf-btn--success:hover{filter:brightness(.94);transform:translateY(-1px)}
+ .v-btn.mf-btn--danger:hover,.v-btn.mf-btn--success:hover,.v-btn.mf-btn--ai:hover{filter:brightness(.94);transform:none}
 }
 .v-btn.mf-btn:active{transform:scale(.98);box-shadow:none}
 .v-btn.mf-btn--primary:active{background:var(--mf-primary-800)}
