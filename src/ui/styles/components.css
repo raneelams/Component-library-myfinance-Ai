@@ -576,8 +576,13 @@ textarea.mf-input{height:auto;min-height:96px;padding:14px 16px;resize:vertical}
 .mf-state__art{background:var(--mf-error-bg);color:var(--mf-error)}
 .mf-state__title{margin:6px 0 0;font:800 20px/26px var(--mf-font);color:var(--mf-text)}
 .mf-state__body{margin:0;max-width:340px;color:var(--mf-text-2);font:500 15px/23px var(--mf-font)}
-.mf-state__retry{margin-top:8px;padding:0 26px}
-.mf-state__spin{color:#fff}
+.mf-state__retry{margin-top:8px;padding:0 26px;min-width:168px}
+/* Retrying (screenshot): solid lavender fill, white spinner + label at full
+   opacity — not the 45% disabled fade. Not clickable, width stable. */
+.mf-btn.mf-state__retry.is-loading{opacity:1;background:var(--mf-primary-300,#A5B4FC);color:#fff;
+  box-shadow:none;cursor:wait;pointer-events:none;transform:none}
+.mf-btn.mf-state__retry.is-loading::after{content:none}
+.mf-state__retry .mf-spinner{border-color:rgba(255,255,255,.4);border-top-color:#fff}
 .mf-toast-btns{display:flex;flex-wrap:wrap;gap:12px}
 .mf-anatomy-eyebrow{margin:8px 0 0;font:800 11.5px var(--mf-font);letter-spacing:.08em;color:var(--mf-text-3)}
 .mf-anatomy{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;
@@ -589,6 +594,7 @@ textarea.mf-input{height:auto;min-height:96px;padding:14px 16px;resize:vertical}
 .mf-snackbar.is-error .mf-snackbar__tile{background:rgba(248,113,113,.18);color:#F87171}
 .mf-snackbar.is-warning .mf-snackbar__tile{background:rgba(251,191,36,.18);color:#FBBF24}
 .mf-snackbar.is-info .mf-snackbar__tile{background:rgba(96,165,250,.18);color:#60A5FA}
+.mf-snackbar.is-delete .mf-snackbar__tile{background:rgba(220,38,38,.38);color:#fff}
 .mf-snackbar__msg{flex:1;min-width:0}
 .mf-snackbar__action{flex:none;background:none;border:0;cursor:pointer;padding:8px 4px;
   color:#A5B4FC;font:800 14px var(--mf-font)}

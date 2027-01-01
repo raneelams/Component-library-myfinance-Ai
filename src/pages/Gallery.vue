@@ -9,7 +9,7 @@ import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBa
  MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
 const seg=ref('Expense'), tab=ref('Reports'), navDemo=ref('home'), sw=ref(true), dlg=ref(false), dlgSuccess=ref(false), sheet=ref(false)
 // 18 toast/snackbar anatomy: dark #131A2E, icon tile, one action, auto-dismiss
-const toast=ref(false), toastMsg=ref(''), toastTone=ref<'success'|'error'|'warning'|'info'>('success')
+const toast=ref(false), toastMsg=ref(''), toastTone=ref<'success'|'error'|'warning'|'info'|'delete'>('success')
 const toastAction=ref(''), toastTimeout=ref(4000)
 let toastOnAction:(()=>void)|undefined
 const showToast=(msg:string,tone:typeof toastTone.value='success',action='',timeout=4000,onAction?:()=>void)=>{
@@ -20,7 +20,7 @@ const showSnack=(msg:string)=>showToast(msg)
 const onTxnSave=(t:{type:string;amount:number;category:string;note:string})=>{
   showToast(`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`,'success','Undo',6000)}
 const onDeleteConfirm=()=>{dlg.value=false
-  showToast('Transaction deleted · BigBasket −₹1,248','success','Undo',6000,
+  showToast('Transaction deleted · BigBasket −₹1,248','delete','Undo',6000,
     ()=>showToast('Transaction restored · BigBasket −₹1,248'))}
 // 17 banners: dismiss animates out; reset remounts them
 const bannerKey=ref(0), dismissed=ref(0)
@@ -362,7 +362,7 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
    <div class="mf-toast-btns">
     <MfButton variant="success" @click="showToast('Goal reached · Emergency Fund at 72%')">
      <MfIcon name="check" :size="18"/>Show success toast</MfButton>
-    <MfButton variant="outline" @click="showToast('Transaction deleted · BigBasket −₹1,248','success','Undo',6000,()=>showToast('Transaction restored · BigBasket −₹1,248'))">Show Undo snackbar</MfButton>
+    <MfButton variant="outline" @click="showToast('Transaction deleted · BigBasket −₹1,248','delete','Undo',6000,()=>showToast('Transaction restored · BigBasket −₹1,248'))">Show Undo snackbar</MfButton>
     <MfButton variant="outline" @click="showToast('Couldn\'t sync HDFC Bank','error','Retry',6000,()=>showToast('HDFC Bank synced'))">Show error toast</MfButton>
    </div>
    <p class="mf-anatomy-eyebrow">ANATOMY</p>
