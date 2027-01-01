@@ -75,3 +75,14 @@ export const mfIcons = {
 } as const
 export type MfIconName = keyof typeof mfIcons
 export const mfIconNames = Object.keys(mfIcons) as MfIconName[]
+// Friendly aliases — gallery labels use the short design-system names above,
+// these long forms resolve to the same glyphs.
+export const mfIconAliases = {
+  'chevron-down': 'chev-d', 'chevron-right': 'chev-r', 'chevron-left': 'chev-l',
+  'arrow-up-right': 'arrow-ur', 'arrow-down-right': 'arrow-dr', 'arrow-right': 'arrow-r',
+  'close': 'x', 'delete': 'trash', 'edit': 'pencil', 'person': 'user',
+  'notifications': 'bell', 'dining': 'utensils', 'groceries': 'bag',
+} as const satisfies Record<string, MfIconName>
+export type MfIconAlias = keyof typeof mfIconAliases
+export const resolveMfIcon = (name: MfIconName | MfIconAlias): MfIconName =>
+  (mfIconAliases as Record<string, MfIconName>)[name] ?? (name as MfIconName)

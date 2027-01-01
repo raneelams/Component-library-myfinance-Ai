@@ -83,6 +83,13 @@ const tokenMap:[string,string,string,string][]=[
 const copyHex=async(hex:string)=>{
   try{await navigator.clipboard.writeText(hex); showToast(`Copied ${hex}`,'info')}
   catch{showToast(hex,'info')}}
+// Iconography: 51 core icons in design-system screenshot order; extras below
+const coreIcons=['home','chart','wallet','plus','user','bell','search','sliders','arrow-ur','arrow-dr','chev-d','chev-r','eye','eye-off','mail','calendar','tag','card','target','sparkles','check','x','alert','info','trash','pencil','download','copy','sun','moon','filter','more','receipt','trend','shield','coffee','bag','car','briefcase','repeat','lock','zap','heart','utensils','plane','settings','arrow-r','fingerprint','faceid','laptop','play'] as const
+const extraIcons=mfIconNames.filter(n=>!(coreIcons as readonly string[]).includes(n))
+const selectedIcon=ref<string>('home')
+const copyIcon=async(name:string)=>{selectedIcon.value=name
+  try{await navigator.clipboard.writeText(name); showToast(`Copied '${name}'`,'info')}
+  catch{showToast(name,'info')}}
 </script>
 <template>
 <section class="spec"><h2><span class="no">01</span>Colour</h2>
@@ -411,8 +418,16 @@ const copyHex=async(hex:string)=>{
    <td class="mf-token-map__used">{{used}}</td></tr></tbody>
  </table></div></section>
 
-<section class="spec"><h2><span class="no">Icons</span>Iconography <span class="anno">{{mfIconNames.length}} icons · 24px grid · stroke 1.8</span></h2>
- <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px;text-align:center">
-  <span v-for="n in mfIconNames" :key="n" class="mf-caption"><MfIcon :name="n" style="display:block;margin:0 auto 5px"/>{{n}}</span>
- </div></section>
+<section class="spec"><h2><span class="no">Icons</span>Iconography <span class="anno">{{mfIconNames.length}} icons · 24px grid · stroke 1.8 · tap to copy name</span></h2>
+ <div class="mf-icon-grid-card"><div class="mf-icon-grid">
+  <button v-for="n in coreIcons" :key="n" type="button" class="mf-icon-grid__tile"
+   :class="{'is-selected':selectedIcon===n}" :aria-label="`Copy icon name ${n}`" @click="copyIcon(n)">
+   <MfIcon :name="n"/><span>{{n}}</span></button>
+ </div></div>
+ <h3 class="mf-icon-grid__extra-title">Additional icons <span class="anno">{{extraIcons.length}} more in the library</span></h3>
+ <div class="mf-icon-grid-card"><div class="mf-icon-grid">
+  <button v-for="n in extraIcons" :key="n" type="button" class="mf-icon-grid__tile"
+   :class="{'is-selected':selectedIcon===n}" :aria-label="`Copy icon name ${n}`" @click="copyIcon(n)">
+   <MfIcon :name="n"/><span>{{n}}</span></button>
+ </div></div></section>
 </template>
