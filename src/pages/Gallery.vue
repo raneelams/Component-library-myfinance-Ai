@@ -5,10 +5,32 @@ import { MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, Mf
  MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressRing,
  MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
  MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
- MfAccountCard, mfIconNames } from '../ui'
+ MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
+ MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
 const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), sheet=ref(false)
 const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
 const chip=ref('All')
+// 07 date fields — sample "today" anchor 28 Dec 2026 (design-system sample data)
+const TODAY = '2026-12-28'
+const txnDate = ref(TODAY), emptyDate = ref(''), dueDate = ref('2027-01-01')
+const month = ref('2026-12')
+const monthSub = () => month.value === '2026-12' ? 'as of 28 Dec'
+  : month.value === '2027-01' ? 'no data yet' : ''
+const range = ref<MfDateRange>({ start: '2026-12-01', end: TODAY })
+const preset = ref('This month')
+const rangeField = ref<InstanceType<typeof MfDateRangeField> | null>(null)
+let presetApplying = false
+const applyPreset = (name: string) => {
+  preset.value = name
+  if (name === 'Custom') { rangeField.value?.open(); return }
+  presetApplying = true
+  if (name === 'This month') range.value = { start: monthStart(TODAY), end: TODAY }
+  else if (name === 'Last month') { const m = shiftMonth(TODAY, -1); range.value = { start: m, end: monthEnd(m) } }
+  else if (name === 'Last 30 days') range.value = { start: addDays(TODAY, -29), end: TODAY }
+  presetApplying = false
+}
+const onRange = (r: MfDateRange) => { range.value = r; if (!presetApplying) preset.value = 'Custom' }
+
 const cats=[{value:'groceries',label:'Groceries',icon:'bag'},{value:'food',label:'Food',icon:'utensils'},
  {value:'transport',label:'Transport',icon:'car'},{value:'bills',label:'Bills',icon:'zap'},
  {value:'health',label:'Health',icon:'heart'},{value:'subs',label:'Subscriptions',icon:'repeat'},
@@ -80,7 +102,35 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <MfRadioCard title="HDFC Bank ····4821" subtitle="Balance ₹98,240" :checked="acct==='hdfc'" @select="acct='hdfc'"/>
   <div class="row"><MfStepper v-model="step"/>
    <MfChip v-for="c in ['All','Income','Expenses']" :key="c" :selected="chip===c" @click="chip=c">{{c}}</MfChip></div>
-  <MfCategoryGrid v-model="cat" :categories="cats"/></div></div></section>
+  <MfCategoryGrid v-model="cat" :categories="cats"/></div></div>
+ <div class="lbl" style="margin-top:22px">Date fields · calendar popover radius 20 · sample “today” 28 Dec 2026</div>
+ <p class="desc">Same 54px / radius-16 input shell. Tap a field — calendar opens, selected day is indigo, today is ringed. Disabled = 45% opacity, not clickable.</p>
+ <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
+  <MfDateField v-model="txnDate" label="Transaction date" :today="TODAY" :max="TODAY"
+   hint="Future dates are blocked (max = today)"/>
+  <MfDateField v-model="emptyDate" label="Statement date" :today="TODAY"/>
+  <MfDateField :model-value="'2027-01-05'" label="Transaction date" :today="TODAY"
+   error="Date can't be in the future"/>
+  <MfDateField :model-value="TODAY" label="Locked period" disabled :today="TODAY"/>
+ </div><div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+  <div><div class="lbl">Month selector (dashboard pill)</div>
+   <MfMonthSelector v-model="month" :sublabel="monthSub()"/>
+   <p class="desc" style="margin-top:8px">Try Jan 2027 — empty month, “no data yet”. Oct / Nov 2026 have data.</p></div>
+  <div style="width:100%"><div class="lbl">Date range + presets</div>
+   <div class="row" style="margin-bottom:12px">
+    <MfChip v-for="p in ['This month','Last month','Last 30 days','Custom']" :key="p"
+     :selected="preset===p" @click="applyPreset(p)">{{p}}</MfChip></div>
+   <MfDateRangeField ref="rangeField" :model-value="range" label="Report period"
+    :today="TODAY" @update:model-value="onRange"/>
+   <p class="desc" style="margin-top:8px">Last month = 1–30 Nov 2026. Custom: tap start, tap end, Apply.</p></div>
+  <div style="width:100%"><div class="lbl">Due date + quick chips</div>
+   <MfDateField v-model="dueDate" label="Payment due date" :today="TODAY" :min="TODAY"/>
+   <div class="row" style="margin-top:10px">
+    <MfChip :selected="dueDate===TODAY" @click="dueDate=TODAY">Today</MfChip>
+    <MfChip :selected="dueDate===addDays(TODAY,1)" @click="dueDate=addDays(TODAY,1)">Tomorrow</MfChip>
+    <MfChip :selected="dueDate==='2027-01-01'" @click="dueDate='2027-01-01'">1 Jan</MfChip></div></div>
+ </div></div>
+</section>
 
 <section class="spec"><h2><span class="no">09–10</span>Sheets &amp; dialogs</h2>
  <p class="desc">Bottom sheet radius 28 top, handle bar, safe-area padding. Dialogs centred, destructive confirm in red.</p>
