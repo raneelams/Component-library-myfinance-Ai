@@ -12,7 +12,7 @@ visual-guidance sections ship as tokens + classes + spec (FOUNDATIONS.md).
 | 06 | Buttons | `MfButton` (primary/secondary/outline/ghost/danger + success/ai classes), `MfFab` (60 centre), `MfIconButton` 44, `MfBadge`, `MfAvatar`; hover/press/focus/disabled/loading in CSS + Vuetify overrides |
 | 07 | Input fields (+ states, date fields) | `MfTextField`, `MfAmountField` (66px), `MfSearchField`, `MfDateField` + `MfCalendar` (54/r16 shell, calendar popover r20), `.mf-field/__label/__hint/__error/__ok`, error/success/warning/disabled/password spec |
 | 08 | Dropdowns / Selectors (chips, switches, radio cards, month & range) | `MfSelect`, `.mf-menu`, `MfChip`, `MfCategoryChip`, `MfSegmentedControl`, `MfSwitch`, `MfRadioCard`, `MfStepper`, `MfCategoryGrid` (4-col 76px tiles), `MfMonthSelector` pill, `MfDateRangeField` + preset chips |
-| 09 | Bottom sheets | `MfBottomSheet` (radius 28 top spec in FOUNDATIONS.md), `.mf-sheet/__handle`, `.mf-scrim` |
+| 09 | Bottom sheets | `MfBottomSheet`, `MfAddTransactionSheet` (segmented type, ₹ amount, 4×2 category grid, note, save/cancel), `.mf-sheet/__handle`, `.mf-scrim` |
 | 10 | Dialogs & confirmation modals | `MfDialog` (≤360, radius 24, danger/success), never stack dialogs |
 | 11 | Cards & list items | `MfCard`, `MfSummaryCard` (hero gradient), `MfAccountCard`, `MfGoalCard`, `MfListItem`, `MfTransactionRow`, `MfSectionHeader`, `.mf-icon-tile` 44/r14, `.mf-divider` |
 | 12 | Progress bars (+ ring) | `MfProgressBar`, `MfBudgetBar` (pace marker, amber ≥85%, red over), `MfProgressRing` 118/11 |

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfButton,
+import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfButton,
  MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
  MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressRing,
  MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
@@ -8,6 +8,10 @@ import { MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, Mf
  MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
  MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
 const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), sheet=ref(false)
+const savedMsg=ref(''); let savedTimer:ReturnType<typeof setTimeout>|undefined
+const onTxnSave=(t:{type:string;amount:number;category:string;note:string})=>{
+  savedMsg.value=`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`
+  clearTimeout(savedTimer); savedTimer=setTimeout(()=>savedMsg.value='',4500)}
 const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
 const chip=ref('Expenses')
 const catSel=ref('groceries'), defaultAcct=ref('hdfc')
@@ -183,14 +187,15 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
 
 <section class="spec"><h2><span class="no">09–10</span>Sheets &amp; dialogs</h2>
  <p class="desc">Bottom sheet radius 28 top, handle bar, safe-area padding. Dialogs centred, destructive confirm in red.</p>
- <div class="row"><MfButton variant="secondary" @click="sheet=true">Open add-transaction sheet</MfButton>
- <MfButton variant="outline" @click="dlg=true">Open delete dialog</MfButton></div>
- <div v-if="sheet" class="mf-scrim" @click.self="sheet=false" style="display:flex;align-items:flex-end;justify-content:center">
-  <div class="mf-sheet" style="width:min(430px,100%)"><div class="mf-sheet__handle"/>
-   <div class="mf-title" style="margin-bottom:14px">Add expense</div>
-   <MfAmountField v-model="amt"/>
-   <div style="height:14px"/><MfCategoryGrid v-model="cat" :categories="cats"/>
-   <div style="height:18px"/><MfButton block @click="sheet=false">Save transaction</MfButton></div></div>
+ <div style="max-width:430px;display:flex;flex-direction:column;gap:14px;align-items:stretch">
+  <MfButton size="lg" block @click="sheet=true"><MfIcon name="plus" :size="20"/>Open “Add transaction” sheet</MfButton>
+  <div><MfButton variant="outline" @click="dlg=true">Open delete dialog</MfButton></div></div>
+ <MfAddTransactionSheet v-model="sheet" @save="onTxnSave"/>
+ <div v-if="savedMsg" class="mf-snackbar" role="status"
+  style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:min(430px,calc(100vw - 32px))">
+  <MfIcon name="check" :size="18"/>{{savedMsg}}
+  <button type="button" style="margin-left:auto;background:none;border:0;cursor:pointer;color:#A5A9F6;font:800 14px var(--mf-font)"
+   @click="savedMsg=''">Undo</button></div>
  <MfDialog :open="dlg" danger title="Delete this transaction?" confirm="Delete"
   body="“BigBasket −₹1,248” will be removed and your December totals will update."
   @close="dlg=false" @confirm="dlg=false"/></section>
