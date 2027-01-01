@@ -1,14 +1,46 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfButton,
+import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfButton,
  MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
  MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressRing,
  MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
  MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
- MfAccountCard, mfIconNames } from '../ui'
-const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), sheet=ref(false)
+ MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
+ MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
+const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), dlgSuccess=ref(false), sheet=ref(false)
+const savedMsg=ref(''); let savedTimer:ReturnType<typeof setTimeout>|undefined
+const showSnack=(msg:string)=>{savedMsg.value=msg
+  clearTimeout(savedTimer); savedTimer=setTimeout(()=>savedMsg.value='',4500)}
+const onTxnSave=(t:{type:string;amount:number;category:string;note:string})=>{
+  showSnack(`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`)}
+const onDeleteConfirm=()=>{dlg.value=false; showSnack('Transaction deleted · BigBasket −₹1,248')}
 const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
-const chip=ref('All')
+const chip=ref('Expenses')
+const catSel=ref('groceries'), defaultAcct=ref('hdfc')
+const swSummary=ref(false), swHide=ref(true)
+// 07 input states (design-system screenshot values)
+const budget=ref('₹0'), upi=ref('ramesh@okhdfc'), savingsTarget=ref('₹45,000'), pin=ref('12345678')
+// 07 date fields / 08 month + range selectors — sample "today" anchor 28 Dec 2026 (design-system sample data)
+const TODAY = '2026-12-28'
+const txnDate = ref(TODAY), emptyDate = ref(''), dueDate = ref('2027-01-01')
+const month = ref('2026-12')
+const monthSub = () => month.value === '2026-12' ? 'as of 28 Dec'
+  : month.value === '2027-01' ? 'no data yet' : ''
+const range = ref<MfDateRange>({ start: '2026-12-01', end: TODAY })
+const preset = ref('This month')
+const rangeField = ref<InstanceType<typeof MfDateRangeField> | null>(null)
+let presetApplying = false
+const applyPreset = (name: string) => {
+  preset.value = name
+  if (name === 'Custom') { rangeField.value?.open(); return }
+  presetApplying = true
+  if (name === 'This month') range.value = { start: monthStart(TODAY), end: TODAY }
+  else if (name === 'Last month') { const m = shiftMonth(TODAY, -1); range.value = { start: m, end: monthEnd(m) } }
+  else if (name === 'Last 30 days') range.value = { start: addDays(TODAY, -29), end: TODAY }
+  presetApplying = false
+}
+const onRange = (r: MfDateRange) => { range.value = r; if (!presetApplying) preset.value = 'Custom' }
+
 const cats=[{value:'groceries',label:'Groceries',icon:'bag'},{value:'food',label:'Food',icon:'utensils'},
  {value:'transport',label:'Transport',icon:'car'},{value:'bills',label:'Bills',icon:'zap'},
  {value:'health',label:'Health',icon:'heart'},{value:'subs',label:'Subscriptions',icon:'repeat'},
@@ -46,7 +78,7 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <span class="mf-card" style="padding:14px 18px;box-shadow:var(--mf-shadow-lg)">shadow-lg</span></div></section>
 
 <section class="spec"><h2><span class="no">06</span>Buttons <span class="anno">height 52 · radius 16 · padding-x 22 · label 15/700 · min target 44</span></h2>
- <p class="desc">One primary button per screen. Destructive actions are never primary-styled until confirmed. Pressed state scales to 98%. Hover (desktop) = darker + lift.</p>
+ <p class="desc">One primary button per screen. Destructive actions are never primary-styled until confirmed. Pressed state scales to 98%. Hover (desktop) = darker + shadow, zero movement. Disabled = 45% opacity, not clickable.</p>
  <div class="grid2"><div><div class="lbl">Primary / Secondary / Outline / Ghost</div>
   <div class="row"><MfButton>Save transaction</MfButton><MfButton variant="secondary">Add money</MfButton>
   <MfButton variant="outline">Cancel</MfButton><MfButton variant="ghost">Skip for now</MfButton></div></div>
@@ -59,7 +91,7 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <div class="row"><MfButton size="xs"><MfIcon name="plus" :size="16"/>New goal</MfButton>
   <MfButton size="xs" variant="outline"><MfIcon name="download" :size="16"/>Export CSV</MfButton>
   <MfButton size="xs" variant="secondary"><MfIcon name="sparkles" :size="16"/>Ask AI</MfButton></div></div>
- <div><div class="lbl">Loading / Disabled</div>
+ <div><div class="lbl">Loading / Disabled (45% · not clickable)</div>
   <div class="row"><MfButton loading>Saving…</MfButton><MfButton disabled>Save transaction</MfButton>
   <MfButton variant="outline" disabled>Export</MfButton></div></div></div>
  <div class="lbl">Full-width (form submit) · Icon buttons (44 × 44) · FAB (60 × 60, radius 20)</div>
@@ -68,33 +100,119 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <MfIconButton icon="pencil" label="Edit"/><MfIconButton icon="more" label="More"/>
   <span style="padding-top:28px"><MfFab centre/></span><MfAvatar name="Ramesh"/><MfBadge :count="3"/></div></section>
 
-<section class="spec"><h2><span class="no">07–08</span>Inputs &amp; selectors <span class="anno">input height 54 · radius 16 · 16px text (no iOS zoom)</span></h2>
- <p class="desc">Indigo focus ring, error = red border + message, labels always visible.</p>
+<section class="spec" id="inputs"><h2><span class="no">07</span>Input fields <span class="anno">input height 54 · radius 16 · 16px text (no iOS zoom)</span></h2>
+ <p class="desc">Fields you type or pick a value into. Indigo focus ring, error = red border + message, labels always visible.</p>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
   <MfAmountField v-model="amt"/><MfTextField v-model="name" label="Merchant"/>
-  <MfSearchField v-model="q"/>
-  <MfSelect label="Paid from" v-model="acct" :options="[{value:'hdfc',label:'HDFC Bank ····4821'},{value:'sbi',label:'SBI Savings ····9034'}]"/></div>
- <div style="display:flex;flex-direction:column;gap:16px">
+  <MfSearchField v-model="q"/></div>
+ <div>
+  <h3 style="font:800 20px var(--mf-font);margin:0;letter-spacing:-.02em">Input states
+   <span class="anno" style="font:600 13px var(--mf-mono);color:var(--mf-text-3)">error · success · disabled · password</span></h3>
+  <p class="desc" style="margin:8px 0 18px">Validation messages sit under the field with an icon; the field border carries the semantic colour.</p>
+  <div style="display:flex;flex-direction:column;gap:18px">
+   <MfTextField v-model="budget" label="Monthly budget" state="error" inputmode="decimal"
+    message="Budget must be at least ₹100."/>
+   <MfTextField v-model="upi" label="UPI ID" state="success"
+    message="Verified — Ramesh Neelamsetti"/>
+   <MfTextField v-model="savingsTarget" label="Savings target" state="warning" inputmode="decimal"
+    message="That's 52% of income — ambitious but doable."/>
+   <MfTextField v-model="pin" label="App PIN / Password" type="password" password-toggle prefix-icon="lock"/>
+   <MfTextField :model-value="'HDFC Bank ••••4821'" label="Account (locked)" disabled/>
+  </div></div></div>
+ <div class="lbl" style="margin-top:22px">Date fields · calendar popover radius 20 · sample “today” 28 Dec 2026</div>
+ <p class="desc">Same 54px / radius-16 input shell. Tap a field — calendar opens, selected day is indigo, today is ringed. Disabled = 45% opacity, not clickable.</p>
+ <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
+  <MfDateField v-model="txnDate" label="Transaction date" :today="TODAY" :max="TODAY"
+   hint="Future dates are blocked (max = today)"/>
+  <MfDateField v-model="emptyDate" label="Statement date" :today="TODAY"/>
+  <MfDateField :model-value="'2027-01-05'" label="Transaction date" :today="TODAY"
+   error="Date can't be in the future"/>
+  <MfDateField :model-value="TODAY" label="Locked period" disabled :today="TODAY"/>
+ </div><div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+  <div style="width:100%"><div class="lbl">Due date + quick chips</div>
+   <MfDateField v-model="dueDate" label="Payment due date" :today="TODAY" :min="TODAY"/>
+   <div class="row" style="margin-top:10px">
+    <MfChip :selected="dueDate===TODAY" @click="dueDate=TODAY">Today</MfChip>
+    <MfChip :selected="dueDate===addDays(TODAY,1)" @click="dueDate=addDays(TODAY,1)">Tomorrow</MfChip>
+    <MfChip :selected="dueDate==='2027-01-01'" @click="dueDate='2027-01-01'">1 Jan</MfChip></div></div>
+ </div></div>
+</section>
+
+<section class="spec" id="selectors"><h2><span class="no">08</span>Selectors <span class="anno">dropdowns · chips · segmented · switches · month &amp; range</span></h2>
+ <p class="desc">Controls you choose an option from. Selected = indigo fill or ring, never colour alone — check icon or label always confirms.</p>
+ <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
+  <MfSelect label="Category" v-model="catSel" :options="[
+   {value:'groceries',label:'Groceries',icon:'bag',tint:'peach'},
+   {value:'food',label:'Food & Dining',icon:'utensils',tint:'pink'},
+   {value:'transport',label:'Transport',icon:'car',tint:'blue'},
+   {value:'utilities',label:'Utilities',icon:'zap',tint:'violet'},
+   {value:'health',label:'Health',icon:'heart',tint:'teal'}]"/>
+  <MfSelect label="Paid from" v-model="acct" :options="[
+   {value:'hdfc',label:'HDFC Bank ····4821'},{value:'sbi',label:'SBI Savings ····9034'},
+   {value:'icici',label:'ICICI Bank ····2210'},{value:'cash',label:'Cash'}]"/>
   <MfSegmentedControl v-model="seg" :options="['Expense','Income','Transfer'].map(v=>({value:v,label:v}))"/>
-  <div class="row" style="justify-content:space-between"><span class="mf-body-sm">Budget alerts</span><MfSwitch v-model="sw" label="Budget alerts"/></div>
-  <MfRadioCard title="HDFC Bank ····4821" subtitle="Balance ₹98,240" :checked="acct==='hdfc'" @select="acct='hdfc'"/>
-  <div class="row"><MfStepper v-model="step"/>
-   <MfChip v-for="c in ['All','Income','Expenses']" :key="c" :selected="chip===c" @click="chip=c">{{c}}</MfChip></div>
-  <MfCategoryGrid v-model="cat" :categories="cats"/></div></div></section>
+  <div><div class="lbl" style="margin-top:0">Filter chips (single-select)</div>
+   <div class="row">
+    <MfChip v-for="c in ['All','Income','Expenses','Subscriptions','Goals']" :key="c"
+     :selected="chip===c" @click="chip=c">{{c}}</MfChip></div></div>
+  <div><div class="lbl" style="margin-top:0">Settings switches</div>
+   <div class="mf-setting-row"><div><div class="mf-setting-row__title">Budget alerts</div>
+     <div class="mf-setting-row__sub">Notify at 80% and 100% of budget</div></div>
+    <MfSwitch v-model="sw" label="Budget alerts"/></div>
+   <div class="mf-setting-row"><div><div class="mf-setting-row__title">AI weekly summary</div>
+     <div class="mf-setting-row__sub">Every Sunday, 9 AM</div></div>
+    <MfSwitch v-model="swSummary" label="AI weekly summary"/></div>
+   <div class="mf-setting-row"><div><div class="mf-setting-row__title">Hide balances</div>
+     <div class="mf-setting-row__sub">Blur amounts on Home</div></div>
+    <MfSwitch v-model="swHide" label="Hide balances"/></div></div>
+  <div><div class="lbl" style="margin-top:0">Radio cards — default account</div>
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <MfRadioCard title="HDFC Bank ····4821" subtitle="Balance ₹98,240"
+     :checked="defaultAcct==='hdfc'" @select="defaultAcct='hdfc'"/>
+    <MfRadioCard title="SBI Savings ····9034" subtitle="Balance ₹26,340"
+     :checked="defaultAcct==='sbi'" @select="defaultAcct='sbi'"/></div></div>
+  <div class="row"><MfStepper v-model="step"/></div>
+  <MfCategoryGrid v-model="cat" :categories="cats"/></div>
+ <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+  <div><div class="lbl">Month selector (dashboard pill)</div>
+   <MfMonthSelector v-model="month" :sublabel="monthSub()"/>
+   <p class="desc" style="margin-top:8px">Try Jan 2027 — empty month, “no data yet”. Oct / Nov 2026 have data.</p></div>
+  <div style="width:100%"><div class="lbl">Date range + presets</div>
+   <div class="row" style="margin-bottom:12px">
+    <MfChip v-for="p in ['This month','Last month','Last 30 days','Custom']" :key="p"
+     :selected="preset===p" @click="applyPreset(p)">{{p}}</MfChip></div>
+   <MfDateRangeField ref="rangeField" :model-value="range" label="Report period"
+    :today="TODAY" @update:model-value="onRange"/>
+   <p class="desc" style="margin-top:8px">Last month = 1–30 Nov 2026. Custom: tap start, tap end, Apply.</p></div>
+ </div></div>
+</section>
 
 <section class="spec"><h2><span class="no">09–10</span>Sheets &amp; dialogs</h2>
  <p class="desc">Bottom sheet radius 28 top, handle bar, safe-area padding. Dialogs centred, destructive confirm in red.</p>
- <div class="row"><MfButton variant="secondary" @click="sheet=true">Open add-transaction sheet</MfButton>
- <MfButton variant="outline" @click="dlg=true">Open delete dialog</MfButton></div>
- <div v-if="sheet" class="mf-scrim" @click.self="sheet=false" style="display:flex;align-items:flex-end;justify-content:center">
-  <div class="mf-sheet" style="width:min(430px,100%)"><div class="mf-sheet__handle"/>
-   <div class="mf-title" style="margin-bottom:14px">Add expense</div>
-   <MfAmountField v-model="amt"/>
-   <div style="height:14px"/><MfCategoryGrid v-model="cat" :categories="cats"/>
-   <div style="height:18px"/><MfButton block @click="sheet=false">Save transaction</MfButton></div></div>
- <MfDialog :open="dlg" danger title="Delete this transaction?" confirm="Delete"
-  body="“BigBasket −₹1,248” will be removed and your December totals will update."
-  @close="dlg=false" @confirm="dlg=false"/></section>
+ <div style="max-width:560px;display:flex;flex-direction:column;gap:14px;align-items:stretch">
+  <MfButton size="lg" block @click="sheet=true"><MfIcon name="plus" :size="20"/>Open “Add transaction” sheet</MfButton>
+  <p class="desc" style="margin:10px 0 0">Reserved for irreversible or money-moving decisions. Icon tile carries the
+   semantic colour; destructive confirm is red, cancel is outline.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+   <MfButton size="lg" variant="danger-soft" style="flex:1;min-width:220px" @click="dlg=true">
+    <MfIcon name="trash" :size="20"/>Delete confirmation</MfButton>
+   <MfButton size="lg" variant="secondary" style="flex:1;min-width:220px" @click="dlgSuccess=true">
+    <MfIcon name="check" :size="20"/>Success dialog</MfButton></div>
+  <p class="desc" style="margin:0">Never stack dialogs. One decision per dialog; body copy states the
+   consequence in one sentence.</p></div>
+ <MfAddTransactionSheet v-model="sheet" @save="onTxnSave"/>
+ <Transition name="mf-snackbar-up">
+ <div v-if="savedMsg" class="mf-snackbar mf-snackbar--fixed" role="status">
+  <MfIcon name="check" :size="18"/>{{savedMsg}}
+  <button type="button" style="margin-left:auto;background:none;border:0;cursor:pointer;color:#A5A9F6;font:800 14px var(--mf-font)"
+   @click="savedMsg=''">Undo</button></div>
+ </Transition>
+ <MfDialog :open="dlg" tone="danger" icon="trash" title="Delete this transaction?" confirm="Delete"
+  body="“BigBasket −₹1,248” will be removed and your December totals will update. This can’t be undone."
+  @close="dlg=false" @confirm="onDeleteConfirm"/>
+ <MfDialog :open="dlgSuccess" tone="success" icon="check" title="Payment successful" confirm="Done"
+  body="₹5,000 added to Emergency Fund. You’re now at 72% of your goal."
+  @close="dlgSuccess=false" @confirm="dlgSuccess=false"/></section>
 
 <section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 18 · border + shadow-sm</span></h2>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:14px">

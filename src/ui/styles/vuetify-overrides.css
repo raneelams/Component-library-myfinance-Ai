@@ -1,6 +1,11 @@
 /* KEY FILE: why tokens alone failed — Vuetify paints a grey overlay (::before opacity)
    + its own ripple/elevation/radius/uppercase. These overrides remove that layer and
    replace it with the design-system states. Import AFTER 'vuetify/styles'. */
+/* ---- Typography: Vuetify defaults .v-application + text-* classes to Roboto;
+   the design system is Manrope everywhere, so override at the root. ---- */
+.v-application{font-family:var(--mf-font)}
+.text-h1,.text-h2,.text-h3,.text-h4,.text-h5,.text-h6,.text-subtitle-1,.text-subtitle-2,.text-body-1,.text-body-2,.text-button,.text-caption,.text-overline{font-family:var(--mf-font)}
+.v-overlay__content,.v-menu .v-overlay__content{font-family:var(--mf-font)}
 /* ---- Buttons ---- */
 .v-btn{font-family:var(--mf-font);text-transform:none;letter-spacing:0;font-weight:700;border-radius:var(--mf-r-lg);min-height:48px;transition:background var(--mf-dur) var(--mf-ease),transform 100ms var(--mf-ease),box-shadow var(--mf-dur) var(--mf-ease)}
 .v-btn .v-btn__overlay{opacity:0 !important}              /* kill washed-out grey hover */
@@ -8,16 +13,16 @@
 .v-btn .v-ripple__animation{color:rgba(255,255,255,.35)}  /* ripple tinted, not grey */
 .v-btn--variant-flat.bg-primary,.v-btn.bg-primary{background:var(--mf-primary-600);color:#fff;box-shadow:var(--mf-shadow-primary)}
 @media(hover:hover) and (pointer:fine){
- .v-btn.bg-primary:hover{background:var(--mf-primary-700);transform:translateY(-1px);box-shadow:0 12px 24px rgba(79,70,229,.32)}
- .v-btn--variant-tonal:hover{background:var(--mf-primary-100)}
- .v-btn--variant-outlined:hover{background:var(--mf-surface-2)}
- .v-btn--variant-text:hover{background:var(--mf-primary-50)}
- .v-btn--icon:hover{background:var(--mf-surface-3)}
+ .v-btn.bg-primary:not(.v-btn--disabled):hover{background:var(--mf-primary-700);transform:none;box-shadow:0 12px 24px rgba(79,70,229,.32)}
+ .v-btn--variant-tonal:not(.v-btn--disabled):hover{background:var(--mf-primary-100)}
+ .v-btn--variant-outlined:not(.v-btn--disabled):hover{background:var(--mf-surface-2)}
+ .v-btn--variant-text:not(.v-btn--disabled):hover{background:var(--mf-primary-50)}
+ .v-btn--icon:not(.v-btn--disabled):hover{background:var(--mf-surface-3)}
 }
-.v-btn:active{transform:scale(.98)}                        /* design-system pressed state */
-.v-btn.bg-primary:active{background:var(--mf-primary-800);box-shadow:none}
+.v-btn:not(.v-btn--disabled):active{transform:scale(.98)}                        /* design-system pressed state */
+.v-btn.bg-primary:not(.v-btn--disabled):active{background:var(--mf-primary-800);box-shadow:none}
 .v-btn:focus-visible{outline:2px solid var(--mf-primary-500);outline-offset:2px}
-.v-btn--disabled,.v-btn[disabled]{opacity:.45;box-shadow:none;transform:none}
+.v-btn--disabled,.v-btn[disabled]{opacity:.45;box-shadow:none;transform:none;filter:none;cursor:not-allowed;pointer-events:none}
 .v-btn--variant-tonal{background:var(--mf-primary-50);color:var(--mf-primary-700)}
 .v-btn--variant-outlined{border:1.5px solid var(--mf-border);color:var(--mf-text)}
 .v-btn--variant-text{color:var(--mf-primary-600)}
@@ -37,6 +42,13 @@
 .v-field--focused .v-field__outline{color:var(--mf-primary-500)}
 .v-field--focused{box-shadow:0 0 0 3px var(--mf-primary-100)}
 .v-input--error .v-field--focused{box-shadow:0 0 0 3px var(--mf-expense-bg)}
+/* Input states (section 07): semantic border kept on focus, ring in same colour.
+   Add mf-field--success / mf-field--warning to a v-text-field for these states. */
+.v-text-field.mf-field--success .v-field__outline{color:var(--mf-success)}
+.v-text-field.mf-field--success .v-field--focused{box-shadow:0 0 0 3px var(--mf-success-bg)}
+.v-text-field.mf-field--warning .v-field__outline{color:var(--mf-warning)}
+.v-text-field.mf-field--warning .v-field--focused{box-shadow:0 0 0 3px var(--mf-warning-bg)}
+.v-input--disabled .v-field{cursor:not-allowed}
 /* ---- Lists ---- */
 .v-list{background:transparent;font-family:var(--mf-font)}
 .v-list-item{min-height:64px;border-radius:var(--mf-r-md)}
@@ -57,7 +69,8 @@
 .v-dialog .v-overlay__content>.v-card{border-radius:var(--mf-r-2xl)}
 .v-bottom-sheet .v-overlay__content>.v-card{border-radius:28px 28px 0 0}
 .v-snackbar .v-snackbar__wrapper{background:#0F172A;color:#F1F5F9;border-radius:var(--mf-r-lg);box-shadow:var(--mf-shadow-lg);font-family:var(--mf-font);margin-bottom:calc(var(--mf-nav-h) + 16px)}
-@media(prefers-reduced-motion:reduce){.v-btn,.v-card,.v-chip{transition:none}}
+.v-overlay__scrim{transition:opacity var(--mf-motion-base) var(--mf-ease-standard)}
+@media(prefers-reduced-motion:reduce){.v-btn,.v-card,.v-chip,.v-overlay__scrim{transition:none}}
 
 /* ==== FIDELITY LAYER (reference app) ====
    Why Antigravity's gallery looked different: plain `.mf-btn` (specificity 0,1,0)
@@ -65,7 +78,7 @@
    radius/padding/font — Vuetify defaults (36px, radius 4-8, uppercase, grey
    overlay) leaked through. These `.v-btn.mf-btn` rules (0,2,0) always win,
    regardless of import order. Do not remove. */
-.v-btn.mf-btn{height:52px;min-height:52px;padding:0 22px;border-radius:16px;
+.v-btn.mf-btn{box-sizing:border-box;height:52px;min-height:52px;padding:0 22px;border-radius:16px;
  font:700 15px/1 var(--mf-font);letter-spacing:0;text-transform:none;border:1.5px solid transparent}
 .v-btn.mf-btn--xs{height:40px;min-height:40px;padding:0 14px;font-size:13px;border-radius:12px}
 .v-btn.mf-btn--sm{height:48px;min-height:48px;padding:0 16px;font-size:13.5px}
@@ -80,16 +93,23 @@
 .v-btn.mf-btn--ai{background:var(--mf-grad-ai);color:#fff;box-shadow:none}
 .v-btn.mf-btn--icon{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:var(--mf-surface);color:var(--mf-text-2);border-color:var(--mf-border)}
 @media(hover:hover) and (pointer:fine){
- .v-btn.mf-btn--primary:hover{background:var(--mf-primary-700);transform:translateY(-1px);box-shadow:0 12px 24px rgba(79,70,229,.32)}
- .v-btn.mf-btn--secondary:hover{background:var(--mf-primary-100)}
- .v-btn.mf-btn--outline:hover,.v-btn.mf-btn--icon:hover{background:var(--mf-surface-2)}
- .v-btn.mf-btn--ghost:hover{background:var(--mf-primary-50)}
- .v-btn.mf-btn--danger:hover,.v-btn.mf-btn--success:hover{filter:brightness(.94);transform:translateY(-1px)}
+ .v-btn.mf-btn:not(.v-btn--disabled):hover{transform:none}
+ .v-btn.mf-btn--primary:not(.v-btn--disabled):hover{background:var(--mf-primary-700);transform:none;box-shadow:0 12px 24px rgba(79,70,229,.32)}
+ .v-btn.mf-btn--secondary:not(.v-btn--disabled):hover{background:var(--mf-primary-100)}
+ .v-btn.mf-btn--outline:not(.v-btn--disabled):hover{background:var(--mf-surface-2);border-color:var(--mf-border-strong)}
+ .v-btn.mf-btn--icon:not(.v-btn--disabled):hover{background:var(--mf-surface-2)}
+ .v-btn.mf-btn--ghost:not(.v-btn--disabled):hover{background:var(--mf-primary-50)}
+ .v-btn.mf-btn--danger-soft:not(.v-btn--disabled):hover{filter:brightness(.97);transform:none}
+ .v-btn.mf-btn--danger:not(.v-btn--disabled):hover,.v-btn.mf-btn--success:not(.v-btn--disabled):hover,.v-btn.mf-btn--ai:not(.v-btn--disabled):hover{filter:brightness(.94);transform:none}
 }
-.v-btn.mf-btn:active{transform:scale(.98);box-shadow:none}
-.v-btn.mf-btn--primary:active{background:var(--mf-primary-800)}
+.v-btn.mf-btn:not(.v-btn--disabled):active{transform:scale(.98);box-shadow:none}
+.v-btn.mf-btn--primary:not(.v-btn--disabled):active{background:var(--mf-primary-800)}
 .v-btn.mf-btn:focus-visible{outline:2px solid var(--mf-primary-500);outline-offset:2px}
-.v-btn.mf-btn.v-btn--disabled{opacity:.45;box-shadow:none}
+/* Disabled = design section 06 exactly: 45% opacity, cursor not-allowed, pointer-events none,
+   no hover/press/ripple. Specificity (0,3,0) beats Vuetify's flat-disabled grey wash (0,2,0),
+   so variant colours stay and only fade. Loading overrides opacity back to solid below. */
+.v-btn.mf-btn.v-btn--disabled,.v-btn.mf-btn[disabled],.v-btn.mf-btn:disabled{opacity:.45;box-shadow:none;transform:none;filter:none;cursor:not-allowed;pointer-events:none}
+.v-btn.mf-btn.v-btn--disabled .v-btn__overlay{opacity:0 !important}
 .v-btn.mf-btn .v-btn__content{gap:8px}
 
 .v-btn.mf-btn.is-loading{opacity:1} /* loading stays solid like design; disabled fade is for disabled only */

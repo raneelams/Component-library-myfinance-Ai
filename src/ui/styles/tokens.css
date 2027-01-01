@@ -39,7 +39,7 @@
   --mf-space-1:4px;--mf-space-2:8px;--mf-space-3:12px;--mf-space-4:16px;--mf-space-5:20px;--mf-space-6:24px;--mf-space-8:32px;
   --mf-text-xs:11px;--mf-text-sm:13px;--mf-text-base:15px;--mf-text-lg:17px;--mf-text-xl:20px;--mf-text-2xl:24px;--mf-text-hero:34px;
   --mf-touch:48px;--mf-btn-h:52px;--mf-input-h:54px;--mf-nav-h:68px;
-  --mf-ease:cubic-bezier(.2,.8,.2,1);--mf-dur:160ms;
+  --mf-ease:cubic-bezier(.16,1,.3,1);--mf-dur:160ms;
 }
 [data-theme="dark"],.v-theme--dark{
   --mf-primary-50:#1B1F3D;
@@ -100,7 +100,11 @@
   --mf-shell-max:430px;--mf-shell-ref-w:390px;--mf-shell-ref-h:844px;
   --mf-content-bottom:calc(var(--mf-nav-h) + env(safe-area-inset-bottom) + 16px);
   /* motion + z-index */
-  --mf-dur-fast:120ms;--mf-dur-sheet:280ms;--mf-ease-out:cubic-bezier(.2,.8,.2,1);
+  /* popup motion system: one ease family everywhere (sheets/dialogs/menus/snackbar) */
+  --mf-motion-fast:160ms;--mf-motion-base:240ms;--mf-motion-sheet:320ms;
+  --mf-ease-out:cubic-bezier(.16,1,.3,1);--mf-ease-in:cubic-bezier(.7,0,.84,0);
+  --mf-ease-standard:cubic-bezier(.2,0,0,1);
+  --mf-dur-fast:var(--mf-motion-fast);--mf-dur-sheet:var(--mf-motion-sheet);
   --mf-z-nav:100;--mf-z-fab:110;--mf-z-sheet:200;--mf-z-dialog:300;--mf-z-snackbar:400;--mf-z-tooltip:500;
   --mf-opacity-disabled:.45;--mf-border-w:1px;--mf-border-w-input:1.5px;
 }

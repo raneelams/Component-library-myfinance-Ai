@@ -8,7 +8,7 @@ It is the single source of truth for all mobile UI. Rules:
 2. In `main.ts`, import in this exact order: `vuetify/styles` first, then
    `./ui/styles/index.css`. Wire the Vuetify theme/defaults from
    `./ui/plugins/vuetify-theme` exactly as this app's `src/main.ts` does.
-3. Load Manrope (400/500/600/700/800) in `index.html` as this app does.
+3. Keep the bundled Manrope (400/500/600/700/800) + IBM Plex Mono (500/600) `@fontsource/*` imports in `src/main.ts` as this app does; do not swap in a Google Fonts link or another family.
 4. Build every screen only from `Mf*` components (`src/ui`) and `--mf-*` tokens.
    Never hard-code hex colours, border-radius, shadows, or font sizes in screens.
    Never use raw `v-btn`/`v-chip`/`v-text-field` where an `Mf*` component exists.
