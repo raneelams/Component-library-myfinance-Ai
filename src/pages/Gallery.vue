@@ -250,13 +250,22 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
  <div class="row" style="margin:18px 0"><MfProgressRing :percent="72" label="saved"/><MfSparkline :data="[3,5,4,7,6,9]"/></div>
 </section>
 
-<section class="spec"><h2><span class="no">13</span>Charts</h2>
- <p class="desc">Chart palette: indigo, teal, amber, pink, violet, blue, slate.</p>
- <div class="grid2">
-  <section class="mf-chart-card"><MfBarChart :data="[['Mon',1240],['Tue',860],['Wed',1980],['Thu',2840],['Fri',1620],['Sat',2210],['Sun',880]].map(([label,value])=>({label:label as string,value:value as number}))"/></section>
-  <section class="mf-chart-card"><MfDonutChart centre-value="₹41,236" centre-label="Dec spending"
-   :data="[{label:'Food & Groceries',value:14020},{label:'Housing & Bills',value:11546},{label:'Transport',value:7422},{label:'Shopping',value:4948},{label:'Other',value:3300}]"/></section>
-  <section class="mf-chart-card"><MfLineChart :data="[90,96,94,105,112,124]" end-label="₹1,24,580"/></section>
+<section class="spec"><h2><span class="no">13</span>Chart container — bar <span class="anno">tap a bar for its value</span></h2>
+ <p class="desc">Weekly spending. Selected bar is solid indigo; the rest are indigo-100. Tooltip chip states day + amount.</p>
+ <MfBarChart :initial-selected="2" :data="[['Mon',1240],['Tue',860],['Wed',1980],['Thu',2840],['Fri',1620],['Sat',2210],['Sun',880]].map(([label,value])=>({label:label as string,value:value as number}))"/>
+ <div class="grid2" style="margin-top:28px">
+  <section class="mf-chart-card">
+   <h3 class="mf-chart-title">Chart container — line / area <span class="anno">balance trend · 30 days</span></h3>
+   <p class="mf-chart-desc">2.5px indigo line, 12% area fill, end-point dot with value label. Gridlines are border-token dashed, labels caption size.</p>
+   <MfLineChart :data="[90,91.5,94,100,104.5,106.5,110,112.5,118,121.5,124.58]" end-label="₹1,24,580"
+    :x-labels="['1 Dec','15 Dec','31 Dec']"
+    :y-labels="[{value:90,label:'₹90k'},{value:110,label:'₹1.1L'},{value:130,label:'₹1.3L'}]"
+    series-label="Balance" delta-label="+34.2% this month"/></section>
+  <section class="mf-chart-card">
+   <h3 class="mf-chart-title">Chart container — donut <span class="anno">category share · centre total</span></h3>
+   <p class="mf-chart-desc">15px stroke, 4px gaps between segments, legend right with percentages right-aligned in tabular numerals.</p>
+   <MfDonutChart centre-value="₹41,236" centre-label="Dec spending"
+    :data="[{label:'Food & Groceries',value:14020},{label:'Housing & Bills',value:11546},{label:'Transport',value:7422},{label:'Shopping',value:4948},{label:'Other',value:3300}]"/></section>
  </div></section>
 
 <section class="spec"><h2><span class="no">14</span>Navigation</h2>

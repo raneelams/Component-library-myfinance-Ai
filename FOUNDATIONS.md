@@ -34,8 +34,13 @@ encodes health: indigo normal, teal savings, amber ≥85%, red over budget
 (≥100%, fill capped at 100%); always paired with the ₹ amounts. Pace marker =
 % of month elapsed. Ring 118px/11 stroke.
 ## 13 Charts
-Bar: selected solid indigo, rest indigo-100, tooltip day+amount. Line: 2.5px indigo,
-12% area, end dot. Donut: 15px stroke, 4px gaps, centre total, legend %.
+Bar: selected solid indigo, rest indigo-100, tooltip chip day + amount, total
+eyebrow right; tap a bar for its value; bars grow on scroll into view.
+Line/area: 2.5px indigo smooth line, 12% area fill gradient, end dot with value
+label, dashed border-token gridlines, caption axis labels, series chip + delta;
+line draws in on view. Donut: 15px stroke, 4px gaps, centre total, legend right
+with % · ₹ right-aligned tabular; hover/tap segment or legend highlights it.
+Chart cards radius 20 · padding 18. All chart animation ease-out, reduced-motion safe.
 ## 14 Navigation
 Bottom nav 68 + safe area, targets ≥52, centre Add FAB, labels always, active indigo.
 Tabs underline 3px indigo. App bars 56–64; root = large title, detail = back + centred.
