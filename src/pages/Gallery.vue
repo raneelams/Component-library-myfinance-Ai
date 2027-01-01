@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfBudgetCard, MfButton,
- MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
+ MfAppBar, MfBottomNav, MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
  MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressBar, MfProgressRing,
  MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
  MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
  MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
  MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
-const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), dlgSuccess=ref(false), sheet=ref(false)
+const seg=ref('Expense'), tab=ref('Reports'), navDemo=ref('home'), sw=ref(true), dlg=ref(false), dlgSuccess=ref(false), sheet=ref(false)
 const savedMsg=ref(''); let savedTimer:ReturnType<typeof setTimeout>|undefined
 const showSnack=(msg:string)=>{savedMsg.value=msg
   clearTimeout(savedTimer); savedTimer=setTimeout(()=>savedMsg.value='',4500)}
@@ -268,9 +268,42 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
     :data="[{label:'Food & Groceries',value:14020},{label:'Housing & Bills',value:11546},{label:'Transport',value:7422},{label:'Shopping',value:4948},{label:'Other',value:3300}]"/></section>
  </div></section>
 
-<section class="spec"><h2><span class="no">14</span>Navigation</h2>
- <p class="desc">Tabs with indigo underline; bottom nav 68px + safe-area, centre + FAB (see Screens tab for the live nav).</p>
- <MfTabs v-model="tab" :tabs="['Overview','Budgets','Goals','Reports']"/></section>
+<section class="spec"><h2 style="font-size:26px"><span class="no" style="background:var(--mf-primary-600);color:#fff">14</span>Navigation<span class="mf-nav-pill">MOBILE ONLY — NO SIDEBARS, EVER</span></h2>
+ <p class="desc">Five destinations maximum. The centre slot is the Add action, raised as a FAB. Active tab is indigo with a filled-weight label; inactive tabs are slate. Labels always show — icon-only nav fails first-time users.</p>
+ <div class="grid2">
+  <div class="mf-card" style="padding:18px">
+   <h3 class="mf-chart-title">Bottom navigation <span class="anno">height 68 + safe area · tap targets ≥52</span></h3>
+   <p class="mf-chart-desc">Tap the tabs — the active state moves. In the app this bar is fixed and content scrolls beneath it.</p>
+   <div class="mf-nav-demo">
+    <div class="mf-nav-demo__screen">{{ {home:'Home',insights:'Insights',accounts:'Accounts',profile:'Profile'}[navDemo] }} screen</div>
+    <MfBottomNav static v-model="navDemo" @add="sheet=true" :items="[
+     {value:'home',label:'Home',icon:'home'},{value:'insights',label:'Insights',icon:'chart'},
+     {value:'accounts',label:'Accounts',icon:'wallet'},{value:'profile',label:'Profile',icon:'user'}]"/>
+   </div>
+   <h3 class="mf-chart-title" style="margin-top:26px">Tab bar (in-screen) <span class="anno">underline 3px · indigo active</span></h3>
+   <MfTabs v-model="tab" :tabs="['Overview','Budgets','Goals','Reports']"/>
+  </div>
+  <div class="mf-card" style="padding:18px">
+   <h3 class="mf-chart-title">Top app bars <span class="anno">height 56–64 · title 22/800 or 17/700 centred</span></h3>
+   <p class="mf-chart-desc">Root screens: large left-aligned title + avatar/actions. Detail screens: back chevron + centred title + one action.</p>
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <MfAppBar framed variant="root" greeting="Good morning" title="Ramesh" avatar-name="Ramesh">
+     <MfIconButton circle icon="search" label="Search"/>
+     <MfIconButton circle icon="bell" label="Notifications" badge-dot/>
+    </MfAppBar>
+    <MfAppBar framed variant="detail" back title="Transaction details" action-icon="pencil" action-label="Edit"/>
+    <MfAppBar framed variant="large" title="Insights" subtitle="December 2026">
+     <button type="button" class="mf-ask-ai"><MfIcon name="sparkles" :size="17"/>Ask AI</button>
+    </MfAppBar>
+   </div>
+   <h3 class="mf-chart-title" style="margin-top:26px">Rules</h3>
+   <ul class="mf-nav-rules">
+    <li>Back always returns to the previous screen; bottom-nav taps reset that tab's stack.</li>
+    <li>Badges only for actionable counts (alerts), never marketing.</li>
+    <li>Android gesture bar and iOS home indicator get safe-area padding — content never hides under them.</li>
+   </ul>
+  </div>
+ </div></section>
 
 <section class="spec"><h2><span class="no">15–18</span>Empty, loading, error &amp; success states</h2>
  <p class="desc">Never a blank screen: every state explains what happened and offers a recovery action.</p>

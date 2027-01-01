@@ -42,8 +42,15 @@ line draws in on view. Donut: 15px stroke, 4px gaps, centre total, legend right
 with % · ₹ right-aligned tabular; hover/tap segment or legend highlights it.
 Chart cards radius 20 · padding 18. All chart animation ease-out, reduced-motion safe.
 ## 14 Navigation
-Bottom nav 68 + safe area, targets ≥52, centre Add FAB, labels always, active indigo.
-Tabs underline 3px indigo. App bars 56–64; root = large title, detail = back + centred.
+Mobile only — no sidebars, ever. Five destinations maximum; centre slot is the Add
+action, raised as a FAB (60×60, radius 20). Bottom nav height 68 + safe area, tap
+targets ≥52, labels always show, active tab indigo with filled-weight (800) label,
+inactive slate. In-screen tab bar: underline 3px indigo active, slides between tabs.
+Top app bars height 56–64: root = gradient avatar + greeting/title + circle actions
+(bell badge dot for actionable counts only); detail = back chevron + centred title
+17/700 + one action; large = title 22/800 + subtitle + Ask AI pill. Back returns to
+the previous screen; bottom-nav taps reset that tab's stack; Android gesture bar and
+iOS home indicator get safe-area padding.
 Badges only actionable counts. Content bottom padding = nav + safe area + 16.
 ## 15–18 States & feedback
 No dead ends: empty explains + next action; error plain language + one-tap retry;
