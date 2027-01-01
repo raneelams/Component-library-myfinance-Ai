@@ -33,7 +33,7 @@ import { mfLight, mfDark, mfDefaults } from './ui/plugins/vuetify-theme'
 const vuetify = createVuetify({ theme: { defaultTheme: 'mfLight', themes: { mfLight, mfDark } }, defaults: mfDefaults })
 ```
 
-Load Manrope (400/500/600/700/800) in `index.html` (see this app's). Prefer `Mf*` components
+Manrope (400/500/600/700/800) + IBM Plex Mono (500/600) are bundled via `@fontsource/*` imports in `src/main.ts` — keep them; no Google Fonts link needed. Prefer `Mf*` components
 from `src/ui` (barrel export). Never hard-code hex/radius/shadow in screens — use `--mf-*` tokens.
 
 ## Why Antigravity's version looked different
@@ -59,6 +59,6 @@ ANTIGRAVITY_PROMPT.md  paste-ready prompt for Antigravity
 ## Troubleshooting
 - Buttons small/square/uppercase → library CSS imported **before** `vuetify/styles`, or
   `vuetify-overrides.css` missing. Fix the order above.
-- Font looks default → Manrope not loaded in `index.html`.
+- Font looks default → `@fontsource/manrope` imports missing from `src/main.ts`, or Vuetify Roboto defaults not overridden (see top of `vuetify-overrides.css`).
 - Dark mode half-applied → toggle via `useMfTheme(useTheme())`, not tokens alone.
 "# Component-library-myfinance-Ai" 

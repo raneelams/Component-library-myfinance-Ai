@@ -1,3 +1,8 @@
+/* Base typography: Manrope everywhere (design-system section 02). Form elements
+   do not inherit font by default in browsers — force it, or buttons/inputs/chips
+   render in the UA font instead of Manrope. */
+html,body{font-family:var(--mf-font)}
+button,input,select,textarea{font:inherit}
 /* Hover = colour/shadow only, zero layout movement (no translateY lift). Pressed scale .98 is :active only. */
 /* Framework-agnostic MyFinance classes. Interaction states are the point of this file. */
 .mf-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--mf-btn-h);min-height:var(--mf-btn-h);padding:0 22px;border-radius:var(--mf-r-lg);border:1.5px solid transparent;font:700 15px/1 var(--mf-font);letter-spacing:0;text-transform:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background var(--mf-dur) var(--mf-ease),transform 100ms var(--mf-ease),box-shadow var(--mf-dur) var(--mf-ease),border-color var(--mf-dur)}

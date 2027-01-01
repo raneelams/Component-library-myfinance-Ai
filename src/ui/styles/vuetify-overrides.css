@@ -1,6 +1,11 @@
 /* KEY FILE: why tokens alone failed — Vuetify paints a grey overlay (::before opacity)
    + its own ripple/elevation/radius/uppercase. These overrides remove that layer and
    replace it with the design-system states. Import AFTER 'vuetify/styles'. */
+/* ---- Typography: Vuetify defaults .v-application + text-* classes to Roboto;
+   the design system is Manrope everywhere, so override at the root. ---- */
+.v-application{font-family:var(--mf-font)}
+.text-h1,.text-h2,.text-h3,.text-h4,.text-h5,.text-h6,.text-subtitle-1,.text-subtitle-2,.text-body-1,.text-body-2,.text-button,.text-caption,.text-overline{font-family:var(--mf-font)}
+.v-overlay__content,.v-menu .v-overlay__content{font-family:var(--mf-font)}
 /* ---- Buttons ---- */
 .v-btn{font-family:var(--mf-font);text-transform:none;letter-spacing:0;font-weight:700;border-radius:var(--mf-r-lg);min-height:48px;transition:background var(--mf-dur) var(--mf-ease),transform 100ms var(--mf-ease),box-shadow var(--mf-dur) var(--mf-ease)}
 .v-btn .v-btn__overlay{opacity:0 !important}              /* kill washed-out grey hover */
