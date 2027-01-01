@@ -22,7 +22,7 @@ visual-guidance sections ship as tokens + classes + spec (FOUNDATIONS.md).
 | 16 | Loading skeletons | `MfSkeleton` showcase (avatar+lines, hero card, list rows with amount pill) + rows variant, `.mf-skeleton` shimmer 1.4s, `MfSpinner` inline (button & pull-to-refresh only), reduced-motion |
 | 17 | Error states — banner · inline · full-screen | `MfBanner` (error/warning/info/success tint+border, semantic title, dismiss animates out), `MfErrorState` framed dashed full-screen + Try again loading, `MfOfflineBanner`, inline field errors |
 | 18 | Success notifications — toast 4s · snackbar with Undo · banner | `MfSnackbar` anatomy: dark #131A2E both themes, radius 16, floats 18px above safe area, semantic icon tile 34×34, message 14/600, single indigo-300 action (Undo/Retry), aria-live polite, slide/fade motion; success `MfBanner` |
-| 19 | Dark mode tokens | `.v-theme--dark`/`[data-theme=dark]` full token swap, mapping table in FOUNDATIONS.md, `useMfTheme` composable, `mfDark` Vuetify theme |
+| 19 | Dark mode tokens | `.v-theme--dark`/`[data-theme=dark]` full token swap, token mapping table (15 tokens, light→dark, tap hex to copy) in Gallery §19 + FOUNDATIONS.md, `useMfTheme` composable, `mfDark` Vuetify theme |
 | — | Iconography (after 19) | `MfIcon` + `src/icons/icons.ts` registry + `src/icons/svg/*.svg` — 70 icons, exact paths from the space, 24 grid / 1.8 stroke / 18·24·28 |
 
 Also: `examples/ComponentGallery.vue` (all sections on one page),

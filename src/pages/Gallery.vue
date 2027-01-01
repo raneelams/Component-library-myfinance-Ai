@@ -62,6 +62,27 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
  ['Income','#16A34A'],['Expense','#DC2626'],['Savings / Teal','#0D9488'],['Warning','#D97706'],
  ['Info','#2563EB'],['Violet (AI)','#7C3AED'],['Pink (chart)','#EC4899'],['Text','#0F172A'],
  ['Text 2','#475569'],['Border','#E5E8F0'],['Background','#F5F6FA'],['Surface','#FFFFFF']]
+// 19 token mapping (design-system screenshot): light -> dark, values verified
+// against tokens.css --mf-* equivalents; tap a hex to copy it.
+const tokenMap:[string,string,string,string][]=[
+ ['--bg','#F5F6FA','#0A0E1C','App background'],
+ ['--surface','#FFFFFF','#131A2E','Cards, sheets, nav'],
+ ['--surface-2','#F8F9FC','#171F36','Nested surfaces, inputs'],
+ ['--surface-3','#EFF1F7','#1E2742','Tracks, segmented bg'],
+ ['--text','#0F172A','#F1F5F9','Primary text, amounts'],
+ ['--text-2','#475569','#A8B3C7','Secondary text'],
+ ['--text-3','#94A3B8','#64748B','Captions, placeholders'],
+ ['--border','#E5E8F0','#232C47','Card & divider borders'],
+ ['--primary-600','#4F46E5','#6366F1','Primary action (brightened)'],
+ ['--primary-50','#EEF0FE','#1B1F3D','Tinted surfaces, focus halo'],
+ ['--income','#16A34A','#4ADE80','Credits, positive deltas'],
+ ['--expense','#DC2626','#F87171','Debits, destructive'],
+ ['--savings','#0D9488','#2DD4BF','Goals, auto-save'],
+ ['--warning','#D97706','#FBBF24','Budget alerts'],
+ ['--info','#2563EB','#60A5FA','Neutral notices']]
+const copyHex=async(hex:string)=>{
+  try{await navigator.clipboard.writeText(hex); showToast(`Copied ${hex}`,'info')}
+  catch{showToast(hex,'info')}}
 </script>
 <template>
 <section class="spec"><h2><span class="no">01</span>Colour</h2>
@@ -378,7 +399,17 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
 <section class="spec"><h2><span class="no">19</span>Dark mode tokens</h2>
  <p class="desc">Same components, swapped tokens. Use the moon toggle (top right) — it switches BOTH the CSS tokens and the Vuetify theme together.</p>
  <div class="row"><MfButton>Primary</MfButton><MfButton variant="secondary">Secondary</MfButton>
- <MfButton variant="outline">Outline</MfButton><span class="mf-cat-chip">Chip</span></div></section>
+ <MfButton variant="outline">Outline</MfButton><span class="mf-cat-chip">Chip</span></div>
+ <h3 class="mf-token-map__title">Token mapping <span class="anno">light → dark</span></h3>
+ <p class="desc mf-token-map__desc">Contrast: body text ≥ 7:1, secondary ≥ 4.5:1, semantic colours ≥ 4.5:1 on their tint backgrounds in both themes.</p>
+ <div class="mf-token-map__scroll"><table class="mf-token-map">
+  <thead><tr><th>TOKEN</th><th>LIGHT</th><th>DARK</th><th>USED FOR</th></tr></thead>
+  <tbody><tr v-for="[token,light,dark,used] in tokenMap" :key="token">
+   <td class="mf-token-map__token">{{token}}</td>
+   <td><button type="button" class="mf-token-map__hex" :aria-label="`Copy ${light}`" @click="copyHex(light)"><i :style="{background:light}"/>{{light}}</button></td>
+   <td><button type="button" class="mf-token-map__hex" :aria-label="`Copy ${dark}`" @click="copyHex(dark)"><i :style="{background:dark}"/>{{dark}}</button></td>
+   <td class="mf-token-map__used">{{used}}</td></tr></tbody>
+ </table></div></section>
 
 <section class="spec"><h2><span class="no">Icons</span>Iconography <span class="anno">{{mfIconNames.length}} icons · 24px grid · stroke 1.8</span></h2>
  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px;text-align:center">
