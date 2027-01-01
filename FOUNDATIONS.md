@@ -27,9 +27,13 @@ primary-50 halo, labels always visible, amount field 66px display type, 16px inp
 font (no iOS zoom). Dropdown menu r16 item 46 shadow-lg. Sheets r28 top, grab handle,
 scrim 52%, safe-area padding. Dialogs ≤360 r24 centred, destructive confirm red.
 Cards radius 20 · padding 18 · list row ≥64px, icon tiles 44×44 r14 semantic tint.
-## 12–13 Progress & charts
-Track 10px r-full animated; indigo normal, teal savings, amber ≥85%, red over;
-always with ₹ amounts; pace marker = % of month elapsed. Ring 118px/11 stroke.
+## 12 Progress bars
+Track 10px (thin variant 6px, list rows) · radius full · animated width 700ms
+ease-out on scroll into view (reduced-motion: final width immediately). Colour
+encodes health: indigo normal, teal savings, amber ≥85%, red over budget
+(≥100%, fill capped at 100%); always paired with the ₹ amounts. Pace marker =
+% of month elapsed. Ring 118px/11 stroke.
+## 13 Charts
 Bar: selected solid indigo, rest indigo-100, tooltip day+amount. Line: 2.5px indigo,
 12% area, end dot. Donut: 15px stroke, 4px gaps, centre total, legend %.
 ## 14 Navigation

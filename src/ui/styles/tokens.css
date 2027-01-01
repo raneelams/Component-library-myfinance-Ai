@@ -102,7 +102,8 @@
   --mf-content-bottom:calc(var(--mf-nav-h) + env(safe-area-inset-bottom) + 16px);
   /* motion + z-index */
   /* popup motion system: one ease family everywhere (sheets/dialogs/menus/snackbar) */
-  --mf-motion-fast:160ms;--mf-motion-base:240ms;--mf-motion-sheet:320ms;
+  --mf-motion-fast:160ms;--mf-motion-base:240ms;--mf-motion-sheet:320ms;--mf-motion-progress:700ms;
+  --mf-progress-h:10px;--mf-progress-h-thin:6px;
   --mf-ease-out:cubic-bezier(.16,1,.3,1);--mf-ease-in:cubic-bezier(.7,0,.84,0);
   --mf-ease-standard:cubic-bezier(.2,0,0,1);
   --mf-dur-fast:var(--mf-motion-fast);--mf-dur-sheet:var(--mf-motion-sheet);

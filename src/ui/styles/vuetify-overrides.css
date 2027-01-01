@@ -62,7 +62,11 @@
 .v-bottom-navigation .v-btn--active{color:var(--mf-primary-600)}
 .v-bottom-navigation .v-btn__overlay{opacity:0 !important}
 .v-tab{text-transform:none;letter-spacing:0;font-weight:700;font-family:var(--mf-font)}
-.v-progress-linear{border-radius:var(--mf-r-full);overflow:hidden}
+/* 12 progress: track 10px radius full animated width, same as .mf-progress */
+.v-progress-linear{height:var(--mf-progress-h)!important;border-radius:var(--mf-r-full);overflow:hidden}
+.v-progress-linear__background{background:var(--mf-surface-3)!important;opacity:1!important}
+.v-progress-linear__determinate{border-radius:var(--mf-r-full);transition:width var(--mf-motion-progress) var(--mf-ease-out)}
+@media(prefers-reduced-motion:reduce){.v-progress-linear__determinate{transition:none}}
 .v-switch .v-switch__track{opacity:1;background:var(--mf-border-strong)}
 .v-switch .v-selection-control--dirty .v-switch__track{background:var(--mf-primary-600)}
 /* ---- Overlays ---- */

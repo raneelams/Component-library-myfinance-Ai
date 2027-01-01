@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfBudgetCard, MfButton,
  MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
- MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressRing,
+ MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressBar, MfProgressRing,
  MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
  MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
  MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
@@ -232,13 +232,26 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <MfTransactionRow title="SIP — Index Fund" meta="Investments · 5 Dec" amount="−₹10,000" kind="savings" icon="chart"/>
  </div></div></section>
 
-<section class="spec"><h2><span class="no">12–13</span>Progress &amp; charts</h2>
- <p class="desc">Budget bar with pace marker (where you should be by today). Chart palette: indigo, teal, amber, pink, violet, blue, slate.</p>
+<section class="spec"><h2><span class="no">12</span>Progress bars <span class="anno">track 10px · radius full · animated width</span></h2>
+ <p class="desc">Colour encodes health: indigo normal, teal savings, amber ≥85%, red over
+  budget. Always paired with the ₹ amounts.</p>
+ <div class="mf-progress-list" style="max-width:720px">
+  <MfProgressBar label="Groceries" :value="4120" :max="8000" value-label="₹4,120 / ₹8,000"/>
+  <MfProgressBar label="Emergency Fund" kind="savings" :percent="72" value-label="72% saved"/>
+  <MfProgressBar label="Dining out" :percent="92" value-label="92% · ₹480 left"/>
+  <MfProgressBar label="Shopping" :percent="108" value-label="108% · ₹640 over"/>
+  <MfProgressBar label="Thin variant (list rows)" thin :percent="38" value-label="38%"/>
+ </div>
+ <p class="desc" style="margin-top:22px">Budget bar with pace marker (where you should be by today).</p>
  <div style="display:flex;flex-direction:column;gap:14px;max-width:560px">
   <MfBudgetBar label="Dining out" spent="₹5,520" budget="₹6,000" :percent="92" :pace="90"/>
   <MfBudgetBar label="Groceries" spent="₹8,420" budget="₹12,000" :percent="70" :pace="90"/>
   <MfBudgetBar label="Shopping" spent="₹6,300" budget="₹5,000" :percent="126" :pace="90"/></div>
  <div class="row" style="margin:18px 0"><MfProgressRing :percent="72" label="saved"/><MfSparkline :data="[3,5,4,7,6,9]"/></div>
+</section>
+
+<section class="spec"><h2><span class="no">13</span>Charts</h2>
+ <p class="desc">Chart palette: indigo, teal, amber, pink, violet, blue, slate.</p>
  <div class="grid2">
   <section class="mf-chart-card"><MfBarChart :data="[['Mon',1240],['Tue',860],['Wed',1980],['Thu',2840],['Fri',1620],['Sat',2210],['Sun',880]].map(([label,value])=>({label:label as string,value:value as number}))"/></section>
   <section class="mf-chart-card"><MfDonutChart centre-value="₹41,236" centre-label="Dec spending"
