@@ -307,3 +307,18 @@ textarea.mf-input{height:auto;min-height:96px;padding:14px 16px;resize:vertical}
 .mf-addtxn__note{height:56px;margin-bottom:24px}
 .mf-addtxn__note::placeholder{color:var(--mf-text-3)}
 .mf-addtxn .mf-addtxn__cancel{margin-top:6px}
+/* 10 dialogs (design screenshots): centred card r28, semantic icon tile 64/r20,
+   title 22/800, muted centred body, equal-width Cancel outline + solid confirm h56. */
+.mf-dialog-scrim{display:grid;place-items:center;padding:20px}
+.mf-dialog{width:min(400px,calc(100vw - 40px));border-radius:28px;padding:28px;text-align:center;outline:none}
+.mf-dialog__tile{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;margin:0 auto 18px;
+  background:var(--mf-primary-50);color:var(--mf-primary-600)}
+.mf-dialog__tile--danger{background:var(--mf-expense-bg);color:var(--mf-expense)}
+.mf-dialog__tile--success{background:var(--mf-success-bg);color:var(--mf-success)}
+.mf-dialog__title{font:800 22px/28px var(--mf-font);letter-spacing:-.02em;color:var(--mf-text);margin:0}
+.mf-dialog__body{font:500 15px/22px var(--mf-font);color:var(--mf-text-2);margin:10px 0 0}
+.mf-dialog__actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.mf-dialog__actions .mf-btn{width:100%}
+@media(hover:hover) and (pointer:fine){
+ .mf-btn--danger-soft:not(:disabled):hover{filter:brightness(.97);transform:none}
+}

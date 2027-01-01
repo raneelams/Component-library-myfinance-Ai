@@ -7,11 +7,13 @@ import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBa
  MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
  MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
  MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
-const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), sheet=ref(false)
+const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), dlgSuccess=ref(false), sheet=ref(false)
 const savedMsg=ref(''); let savedTimer:ReturnType<typeof setTimeout>|undefined
-const onTxnSave=(t:{type:string;amount:number;category:string;note:string})=>{
-  savedMsg.value=`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`
+const showSnack=(msg:string)=>{savedMsg.value=msg
   clearTimeout(savedTimer); savedTimer=setTimeout(()=>savedMsg.value='',4500)}
+const onTxnSave=(t:{type:string;amount:number;category:string;note:string})=>{
+  showSnack(`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`)}
+const onDeleteConfirm=()=>{dlg.value=false; showSnack('Transaction deleted · BigBasket −₹1,248')}
 const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
 const chip=ref('Expenses')
 const catSel=ref('groceries'), defaultAcct=ref('hdfc')
@@ -187,18 +189,29 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
 
 <section class="spec"><h2><span class="no">09–10</span>Sheets &amp; dialogs</h2>
  <p class="desc">Bottom sheet radius 28 top, handle bar, safe-area padding. Dialogs centred, destructive confirm in red.</p>
- <div style="max-width:430px;display:flex;flex-direction:column;gap:14px;align-items:stretch">
+ <div style="max-width:560px;display:flex;flex-direction:column;gap:14px;align-items:stretch">
   <MfButton size="lg" block @click="sheet=true"><MfIcon name="plus" :size="20"/>Open “Add transaction” sheet</MfButton>
-  <div><MfButton variant="outline" @click="dlg=true">Open delete dialog</MfButton></div></div>
+  <p class="desc" style="margin:10px 0 0">Reserved for irreversible or money-moving decisions. Icon tile carries the
+   semantic colour; destructive confirm is red, cancel is outline.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+   <MfButton size="lg" variant="danger-soft" style="flex:1;min-width:220px" @click="dlg=true">
+    <MfIcon name="trash" :size="20"/>Delete confirmation</MfButton>
+   <MfButton size="lg" variant="secondary" style="flex:1;min-width:220px" @click="dlgSuccess=true">
+    <MfIcon name="check" :size="20"/>Success dialog</MfButton></div>
+  <p class="desc" style="margin:0">Never stack dialogs. One decision per dialog; body copy states the
+   consequence in one sentence.</p></div>
  <MfAddTransactionSheet v-model="sheet" @save="onTxnSave"/>
  <div v-if="savedMsg" class="mf-snackbar" role="status"
   style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:min(430px,calc(100vw - 32px))">
   <MfIcon name="check" :size="18"/>{{savedMsg}}
   <button type="button" style="margin-left:auto;background:none;border:0;cursor:pointer;color:#A5A9F6;font:800 14px var(--mf-font)"
    @click="savedMsg=''">Undo</button></div>
- <MfDialog :open="dlg" danger title="Delete this transaction?" confirm="Delete"
-  body="“BigBasket −₹1,248” will be removed and your December totals will update."
-  @close="dlg=false" @confirm="dlg=false"/></section>
+ <MfDialog :open="dlg" tone="danger" icon="trash" title="Delete this transaction?" confirm="Delete"
+  body="“BigBasket −₹1,248” will be removed and your December totals will update. This can’t be undone."
+  @close="dlg=false" @confirm="onDeleteConfirm"/>
+ <MfDialog :open="dlgSuccess" tone="success" icon="check" title="Payment successful" confirm="Done"
+  body="₹5,000 added to Emergency Fund. You’re now at 72% of your goal."
+  @close="dlgSuccess=false" @confirm="dlgSuccess=false"/></section>
 
 <section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 18 · border + shadow-sm</span></h2>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:14px">

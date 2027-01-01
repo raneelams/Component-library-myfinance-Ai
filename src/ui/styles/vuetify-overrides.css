@@ -98,6 +98,7 @@
  .v-btn.mf-btn--outline:not(.v-btn--disabled):hover{background:var(--mf-surface-2);border-color:var(--mf-border-strong)}
  .v-btn.mf-btn--icon:not(.v-btn--disabled):hover{background:var(--mf-surface-2)}
  .v-btn.mf-btn--ghost:not(.v-btn--disabled):hover{background:var(--mf-primary-50)}
+ .v-btn.mf-btn--danger-soft:not(.v-btn--disabled):hover{filter:brightness(.97);transform:none}
  .v-btn.mf-btn--danger:not(.v-btn--disabled):hover,.v-btn.mf-btn--success:not(.v-btn--disabled):hover,.v-btn.mf-btn--ai:not(.v-btn--disabled):hover{filter:brightness(.94);transform:none}
 }
 .v-btn.mf-btn:not(.v-btn--disabled):active{transform:scale(.98);box-shadow:none}
