@@ -72,7 +72,7 @@
 /* ---- Overlays ---- */
 .v-dialog .v-overlay__content>.v-card{border-radius:var(--mf-r-2xl)}
 .v-bottom-sheet .v-overlay__content>.v-card{border-radius:28px 28px 0 0}
-.v-snackbar .v-snackbar__wrapper{background:#0F172A;color:#F1F5F9;border-radius:var(--mf-r-lg);box-shadow:var(--mf-shadow-lg);font-family:var(--mf-font);margin-bottom:calc(var(--mf-nav-h) + 16px)}
+.v-snackbar .v-snackbar__wrapper{background:#131A2E;color:#F1F5F9;border-radius:16px;box-shadow:var(--mf-shadow-lg);font-family:var(--mf-font);margin-bottom:calc(var(--mf-nav-h) + 16px)}
 .v-overlay__scrim{transition:opacity var(--mf-motion-base) var(--mf-ease-standard)}
 @media(prefers-reduced-motion:reduce){.v-btn,.v-card,.v-chip,.v-overlay__scrim{transition:none}}
 

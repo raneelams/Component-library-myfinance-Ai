@@ -3,17 +3,30 @@ import { ref } from 'vue'
 import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfBudgetCard, MfButton,
  MfAppBar, MfBottomNav, MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
  MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressBar, MfProgressRing,
- MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSpinner, MfSparkline,
+ MfRadioCard, MfSearchField, MfSnackbar, MfSegmentedControl, MfSelect, MfSkeleton, MfSpinner, MfSparkline,
  MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
  MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
  MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
 const seg=ref('Expense'), tab=ref('Reports'), navDemo=ref('home'), sw=ref(true), dlg=ref(false), dlgSuccess=ref(false), sheet=ref(false)
-const savedMsg=ref(''); let savedTimer:ReturnType<typeof setTimeout>|undefined
-const showSnack=(msg:string)=>{savedMsg.value=msg
-  clearTimeout(savedTimer); savedTimer=setTimeout(()=>savedMsg.value='',4500)}
+// 18 toast/snackbar anatomy: dark #131A2E, icon tile, one action, auto-dismiss
+const toast=ref(false), toastMsg=ref(''), toastTone=ref<'success'|'error'|'warning'|'info'>('success')
+const toastAction=ref(''), toastTimeout=ref(4000)
+let toastOnAction:(()=>void)|undefined
+const showToast=(msg:string,tone:typeof toastTone.value='success',action='',timeout=4000,onAction?:()=>void)=>{
+  toastMsg.value=msg; toastTone.value=tone; toastAction.value=action; toastTimeout.value=timeout
+  toastOnAction=onAction; toast.value=false
+  requestAnimationFrame(()=>{toast.value=true})}
+const showSnack=(msg:string)=>showToast(msg)
 const onTxnSave=(t:{type:string;amount:number;category:string;note:string})=>{
-  showSnack(`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`)}
-const onDeleteConfirm=()=>{dlg.value=false; showSnack('Transaction deleted · BigBasket −₹1,248')}
+  showToast(`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`,'success','Undo',6000)}
+const onDeleteConfirm=()=>{dlg.value=false
+  showToast('Transaction deleted · BigBasket −₹1,248','success','Undo',6000,
+    ()=>showToast('Transaction restored · BigBasket −₹1,248'))}
+// 17 banners: dismiss animates out; reset remounts them
+const bannerKey=ref(0), dismissed=ref(0)
+const retrying=ref(false)
+const onRetry=()=>{retrying.value=true
+  setTimeout(()=>{retrying.value=false; showToast('Insights loaded')},900)}
 const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
 const chip=ref('Expenses')
 const catSel=ref('groceries'), defaultAcct=ref('hdfc')
@@ -201,12 +214,8 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <p class="desc" style="margin:0">Never stack dialogs. One decision per dialog; body copy states the
    consequence in one sentence.</p></div>
  <MfAddTransactionSheet v-model="sheet" @save="onTxnSave"/>
- <Transition name="mf-snackbar-up">
- <div v-if="savedMsg" class="mf-snackbar mf-snackbar--fixed" role="status">
-  <MfIcon name="check" :size="18"/>{{savedMsg}}
-  <button type="button" style="margin-left:auto;background:none;border:0;cursor:pointer;color:#A5A9F6;font:800 14px var(--mf-font)"
-   @click="savedMsg=''">Undo</button></div>
- </Transition>
+ <MfSnackbar v-model="toast" :message="toastMsg" :tone="toastTone"
+  :action-label="toastAction" :timeout="toastTimeout" @action="toastOnAction?.()"/>
  <MfDialog :open="dlg" tone="danger" icon="trash" title="Delete this transaction?" confirm="Delete"
   body="“BigBasket −₹1,248” will be removed and your December totals will update. This can’t be undone."
   @close="dlg=false" @confirm="onDeleteConfirm"/>
@@ -333,10 +342,37 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
    action-label="Clear filters" action-variant="secondary" caption="15 · EMPTY — no results"
    @action="showSnack('Filters cleared')"/>
   <MfOfflineBanner :queued="2"/>
-  <MfBanner kind="warning" title="Budget almost reached">Dining is at 92% of ₹6,000.</MfBanner>
-  <MfBanner kind="success" title="Import completed">86 transactions imported from HDFC statement.</MfBanner>
-  <MfErrorState/>
-  <div class="mf-snackbar"><MfIcon name="check" :size="18"/>Transaction saved<span style="margin-left:auto;color:#A5A9F6;font-weight:800">Undo</span></div>
+ </div>
+ <div class="mf-feedback-grid" :key="bannerKey">
+  <div class="mf-feedback-card">
+   <h3 class="mf-feedback-card__title">17 · Error states<span class="anno">banner · inline · full-screen</span></h3>
+   <p class="mf-feedback-card__desc">Plain language, no error codes in the UI. Retry is always one tap.</p>
+   <MfBanner kind="error" title="Couldn't sync HDFC Bank" @dismiss="dismissed++">Last updated 2 hours ago. Check your connection and try again.</MfBanner>
+   <MfBanner kind="warning" title="Budget almost reached" @dismiss="dismissed++">Dining is at 92% of ₹6,000 with 6 days left in December.</MfBanner>
+   <MfBanner kind="info" title="Statement ready" @dismiss="dismissed++">Your December statement will be available on 1 January.</MfBanner>
+   <button v-if="dismissed" type="button" class="mf-feedback-reset"
+    @click="bannerKey++;dismissed=0">Reset banners</button>
+   <MfErrorState framed :loading="retrying"
+    body="We couldn't load your insights. Your data is safe — this is on us." @retry="onRetry"/>
+  </div>
+  <div class="mf-feedback-card">
+   <h3 class="mf-feedback-card__title">18 · Success notifications<span class="anno">toast 4s · snackbar with Undo · banner</span></h3>
+   <p class="mf-feedback-card__desc">Toasts confirm and auto-dismiss; destructive actions get a snackbar with Undo instead of a confirmation dialog where possible.</p>
+   <MfBanner kind="success" title="Goal reached 🎉" @dismiss="dismissed++">Emergency Fund hit ₹1,44,000 — 72% of your target.</MfBanner>
+   <div class="mf-toast-btns">
+    <MfButton variant="success" @click="showToast('Goal reached · Emergency Fund at 72%')">
+     <MfIcon name="check" :size="18"/>Show success toast</MfButton>
+    <MfButton variant="outline" @click="showToast('Transaction deleted · BigBasket −₹1,248','success','Undo',6000,()=>showToast('Transaction restored · BigBasket −₹1,248'))">Show Undo snackbar</MfButton>
+    <MfButton variant="outline" @click="showToast('Couldn\'t sync HDFC Bank','error','Retry',6000,()=>showToast('HDFC Bank synced'))">Show error toast</MfButton>
+   </div>
+   <p class="mf-anatomy-eyebrow">ANATOMY</p>
+   <ul class="mf-anatomy">
+    <li>Dark surface (<code>#131A2E</code>) in both themes, radius 16, floats 18px above the safe area.</li>
+    <li>Semantic icon tile 34×34; message 14/600, one line where possible.</li>
+    <li>Optional single action (Undo / View) in indigo-300; never two actions.</li>
+    <li>Announced politely to screen readers; never blocks input.</li>
+   </ul>
+  </div>
  </div></section>
 
 <section class="spec"><h2><span class="no">19</span>Dark mode tokens</h2>

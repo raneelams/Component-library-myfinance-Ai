@@ -20,8 +20,8 @@ visual-guidance sections ship as tokens + classes + spec (FOUNDATIONS.md).
 | 14 | Navigation (mobile only — no sidebars) | `MfBottomNav` (68 + safe area, targets ≥52, centre raised FAB 60/r20 opens Add sheet, labels always, active indigo 800 / inactive slate, `static` demo mode, item badges), `MfTabs` (3px indigo underline, slides), `MfAppBar` root (gradient avatar + greeting + circle actions, bell dot) / detail (back + centred 17/700 + one action) / large (22/800 + subtitle + Ask AI pill), rules list |
 | 15 | Empty states (15–18 States & feedback) | `MfEmptyState` tall card (96/r28 icon tile indigo/teal, title/body, primary or soft action, mono caption; compact no-results variant search icon + Clear filters), `.mf-state/__art` anatomy |
 | 16 | Loading skeletons | `MfSkeleton` showcase (avatar+lines, hero card, list rows with amount pill) + rows variant, `.mf-skeleton` shimmer 1.4s, `MfSpinner` inline (button & pull-to-refresh only), reduced-motion |
-| 17 | Error states | `MfErrorState`, `MfBanner` (warning/error/info/success), `MfOfflineBanner`, inline field errors |
-| 18 | Success notifications | `MfSnackbar` (Undo), `.mf-toast` anatomy (dark #131A2E, radius 16, one action) |
+| 17 | Error states — banner · inline · full-screen | `MfBanner` (error/warning/info/success tint+border, semantic title, dismiss animates out), `MfErrorState` framed dashed full-screen + Try again loading, `MfOfflineBanner`, inline field errors |
+| 18 | Success notifications — toast 4s · snackbar with Undo · banner | `MfSnackbar` anatomy: dark #131A2E both themes, radius 16, floats 18px above safe area, semantic icon tile 34×34, message 14/600, single indigo-300 action (Undo/Retry), aria-live polite, slide/fade motion; success `MfBanner` |
 | 19 | Dark mode tokens | `.v-theme--dark`/`[data-theme=dark]` full token swap, mapping table in FOUNDATIONS.md, `useMfTheme` composable, `mfDark` Vuetify theme |
 | — | Iconography (after 19) | `MfIcon` + `src/icons/icons.ts` registry + `src/icons/svg/*.svg` — 70 icons, exact paths from the space, 24 grid / 1.8 stroke / 18·24·28 |
 
