@@ -1,0 +1,6 @@
+{"name":"myfinance-ai-ui-reference-app","version":"1.0.0","private":true,"type":"module",
+"description":"MyFinance AI design system — runnable Vue 3 + Vuetify 3 reference app (Foundations 01-19 + icons + screens)",
+"scripts":{"dev":"vite","build":"vue-tsc --noEmit && vite build","preview":"vite preview","typecheck":"vue-tsc --noEmit"},
+"dependencies":{"vue":"3.5.13","vuetify":"3.7.6"},
+"devDependencies":{"@vitejs/plugin-vue":"5.2.1","typescript":"5.7.3","vite":"6.0.7","vue-tsc":"2.2.0"},
+"engines":{"node":">=18"}}

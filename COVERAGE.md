@@ -1,0 +1,33 @@
+# Coverage — Foundations 01–19 + Iconography → this library
+Real numbering/titles from the MyFinance AI Design System space. Nothing omitted:
+visual-guidance sections ship as tokens + classes + spec (FOUNDATIONS.md).
+
+| # | Design-system section | Implemented by |
+|---|---|---|
+| 01 | Primary palette — Indigo (+ Secondary Neutrals, Accent Violet & Teal, Semantic money colours) | `tokens.css` `--mf-primary-*`, neutrals, `--mf-violet/teal/pink/amber`, money aliases (income/expense/savings/investment/transfer/family/card/refund) light+dark; `src/tokens/colors.ts`; `tokens.json`; Vuetify theme colours |
+| 02 | Typography scale (Manrope, tabular numerals) | `--mf-display/title-lg/title/heading/body/body-sm/caption/label`; `.mf-display`…`.mf-caption`, `.mf-num`, `.mf-mono` |
+| 03 | Font weights 400–800 | type tokens above; money never below 500 (FOUNDATIONS.md) |
+| 04 | Spacing — 8-point grid | `--mf-space-1…16` (4/8/12/16/20/24/32/40/48/64), gutter 20, card pad 18, section gap 24; `.mf-stack/.mf-row/.mf-grid-2` |
+| 05 | Border radius (+ Elevation, 3 levels) | `--mf-r-sm…full` 8/12/16/20/24/999; `--mf-shadow-sm/md/lg/primary`; scrim 52% |
+| 06 | Buttons | `MfButton` (primary/secondary/outline/ghost/danger + success/ai classes), `MfFab` (60 centre), `MfIconButton` 44, `MfBadge`, `MfAvatar`; hover/press/focus/disabled/loading in CSS + Vuetify overrides |
+| 07 | Input fields (+ states) | `MfTextField`, `MfAmountField` (66px), `MfSearchField`, `.mf-field/__label/__hint/__error/__ok`, error/success/disabled/password spec |
+| 08 | Dropdowns (+ Selectors: chips, switches, radio cards) | `MfSelect`, `.mf-menu`, `MfChip`, `MfCategoryChip`, `MfSegmentedControl`, `MfSwitch`, `MfRadioCard`, `MfStepper`, `MfCategoryGrid` (4-col 76px tiles) |
+| 09 | Bottom sheets | `MfBottomSheet` (radius 28 top spec in FOUNDATIONS.md), `.mf-sheet/__handle`, `.mf-scrim` |
+| 10 | Dialogs & confirmation modals | `MfDialog` (≤360, radius 24, danger/success), never stack dialogs |
+| 11 | Cards & list items | `MfCard`, `MfSummaryCard` (hero gradient), `MfAccountCard`, `MfGoalCard`, `MfListItem`, `MfTransactionRow`, `MfSectionHeader`, `.mf-icon-tile` 44/r14, `.mf-divider` |
+| 12 | Progress bars (+ ring) | `MfProgressBar`, `MfBudgetBar` (pace marker, amber ≥85%, red over), `MfProgressRing` 118/11 |
+| 13 | Chart containers — bar / line-area / donut | `MfBarChart`, `MfLineChart`, `MfDonutChart`, `MfSparkline`, `.mf-chart-card/.mf-legend/.mf-tooltip`, `mfChartPalette` (ECharts/Chart.js) |
+| 14 | Navigation | `MfBottomNav` (68 + safe area, centre +), `MfAppBar`, `MfTabs` (3px underline), badges rule |
+| 15 | Empty states (15–18 States & feedback) | `MfEmptyState`, `.mf-state/__art` anatomy |
+| 16 | Loading skeletons | `MfSkeleton`, `.mf-skeleton` shimmer 1.4s, reduced-motion |
+| 17 | Error states | `MfErrorState`, `MfBanner` (warning/error/info/success), `MfOfflineBanner`, inline field errors |
+| 18 | Success notifications | `MfSnackbar` (Undo), `.mf-toast` anatomy (dark #131A2E, radius 16, one action) |
+| 19 | Dark mode tokens | `.v-theme--dark`/`[data-theme=dark]` full token swap, mapping table in FOUNDATIONS.md, `useMfTheme` composable, `mfDark` Vuetify theme |
+| — | Iconography (after 19) | `MfIcon` + `src/icons/icons.ts` registry + `src/icons/svg/*.svg` — 70 icons, exact paths from the space, 24 grid / 1.8 stroke / 18·24·28 |
+
+Also: `examples/ComponentGallery.vue` (all sections on one page),
+`examples/UsageExample.vue`, `src/utils/format.ts` (INR Indian grouping),
+`src/index.ts` barrel, `package.json`, `ANTIGRAVITY_PROMPT.md`.
+Dark accent/chart tints (violet/pink brightened) follow the section-19 rule
+"semantic colours brighten for contrast" — the space defines dark values only
+for primary/semantic/neutral tokens, which are copied exactly.

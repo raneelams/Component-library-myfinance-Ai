@@ -1,0 +1,117 @@
+/* MyFinance AI tokens — EXACT values extracted from myfinance-ai-design-system :root / [data-theme=dark] */
+:root{
+  --mf-primary-50:#EEF0FE;
+  --mf-primary-100:#E0E3FD;
+  --mf-primary-200:#C7CBFB;
+  --mf-primary-300:#A5A9F6;
+  --mf-primary-400:#818CF8;
+  --mf-primary-500:#6366F1;
+  --mf-primary-600:#4F46E5;
+  --mf-primary-700:#4338CA;
+  --mf-primary-800:#3730A3;
+  --mf-primary-900:#2A2470;
+  --mf-income:#16A34A;
+  --mf-income-bg:#E8F7EE;
+  --mf-expense:#DC2626;
+  --mf-expense-bg:#FDECEC;
+  --mf-savings:#0D9488;
+  --mf-savings-bg:#E0F5F2;
+  --mf-warning:#D97706;
+  --mf-warning-bg:#FEF3E2;
+  --mf-info:#2563EB;
+  --mf-info-bg:#E8EFFE;
+  --mf-bg:#F5F6FA;
+  --mf-surface:#FFFFFF;
+  --mf-surface-2:#F8F9FC;
+  --mf-surface-3:#EFF1F7;
+  --mf-text:#0F172A;
+  --mf-text-2:#475569;
+  --mf-text-3:#94A3B8;
+  --mf-border:#E5E8F0;
+  --mf-border-strong:#CBD5E1;
+  --mf-shadow-sm:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);
+  --mf-shadow-md:0 4px 16px rgba(15,23,42,.07),0 1px 4px rgba(15,23,42,.05);
+  --mf-shadow-lg:0 16px 40px rgba(15,23,42,.14),0 4px 12px rgba(15,23,42,.08);
+  --mf-shadow-primary:0 8px 18px rgba(79,70,229,.28);
+  --mf-r-sm:8px;--mf-r-md:12px;--mf-r-lg:16px;--mf-r-xl:20px;--mf-r-2xl:24px;--mf-r-full:999px;
+  --mf-font:"Manrope",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mf-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+  --mf-space-1:4px;--mf-space-2:8px;--mf-space-3:12px;--mf-space-4:16px;--mf-space-5:20px;--mf-space-6:24px;--mf-space-8:32px;
+  --mf-text-xs:11px;--mf-text-sm:13px;--mf-text-base:15px;--mf-text-lg:17px;--mf-text-xl:20px;--mf-text-2xl:24px;--mf-text-hero:34px;
+  --mf-touch:48px;--mf-btn-h:52px;--mf-input-h:54px;--mf-nav-h:68px;
+  --mf-ease:cubic-bezier(.2,.8,.2,1);--mf-dur:160ms;
+}
+[data-theme="dark"],.v-theme--dark{
+  --mf-primary-50:#1B1F3D;
+  --mf-primary-100:#232858;
+  --mf-primary-200:#2E3575;
+  --mf-primary-600:#6366F1;
+  --mf-primary-700:#818CF8;
+  --mf-income:#4ADE80;
+  --mf-income-bg:#12291B;
+  --mf-expense:#F87171;
+  --mf-expense-bg:#33161A;
+  --mf-savings:#2DD4BF;
+  --mf-savings-bg:#0C2B29;
+  --mf-warning:#FBBF24;
+  --mf-warning-bg:#33260B;
+  --mf-info:#60A5FA;
+  --mf-info-bg:#14264A;
+  --mf-bg:#0A0E1C;
+  --mf-surface:#131A2E;
+  --mf-surface-2:#171F36;
+  --mf-surface-3:#1E2742;
+  --mf-text:#F1F5F9;
+  --mf-text-2:#A8B3C7;
+  --mf-text-3:#64748B;
+  --mf-border:#232C47;
+  --mf-border-strong:#33415F;
+  --mf-shadow-sm:0 1px 2px rgba(0,0,0,.35);--mf-shadow-md:0 4px 16px rgba(0,0,0,.4);--mf-shadow-lg:0 16px 40px rgba(0,0,0,.55);
+}
+
+/* === 01-19 expansion: accents, chart, gradients, type, layout, z-index === */
+:root{
+  /* 01 accents (violet = AI, teal = savings; pink/amber = chart only) */
+  --mf-violet:#7C3AED;--mf-violet-bg:#F1EAFE;--mf-teal:#0D9488;--mf-teal-bg:#E0F5F2;
+  --mf-pink:#EC4899;--mf-pink-bg:#FDF0F6;--mf-amber:#F59E0B;
+  /* semantic money aliases: sign + colour + label, never colour alone */
+  --mf-investment:#7C3AED;--mf-investment-bg:#F1EAFE;
+  --mf-transfer:#2563EB;--mf-transfer-bg:#E8EFFE;
+  --mf-family:#EC4899;--mf-family-bg:#FDF0F6;
+  --mf-card:#D97706;--mf-card-bg:#FEF3E2;--mf-refund:#0D9488;--mf-refund-bg:#E0F5F2;
+  --mf-success:#16A34A;--mf-success-bg:#E8F7EE;--mf-error:#DC2626;--mf-error-bg:#FDECEC;
+  /* 13 chart palette: indigo, teal, amber, pink, violet, blue, slate */
+  --mf-chart-1:#4F46E5;--mf-chart-2:#0D9488;--mf-chart-3:#F59E0B;--mf-chart-4:#EC4899;
+  --mf-chart-5:#7C3AED;--mf-chart-6:#2563EB;--mf-chart-7:#94A3B8;
+  --mf-chart-track:#EFF1F7;--mf-chart-grid:#E5E8F0;
+  /* gradients used in the design (hero / AI / savings) */
+  --mf-grad-hero:linear-gradient(145deg,#4F46E5 0%,#3730A3 58%,#2A2470 100%);
+  --mf-grad-ai:linear-gradient(140deg,#6366F1,#7C3AED);
+  --mf-grad-warm:linear-gradient(140deg,#F59E0B,#EC4899);
+  --mf-scrim:rgba(15,23,42,.52);
+  /* 02/03 typography */
+  --mf-display:800 36px/42px var(--mf-font);--mf-title-lg:800 28px/34px var(--mf-font);
+  --mf-title:800 22px/28px var(--mf-font);--mf-heading:700 17px/24px var(--mf-font);
+  --mf-body:500 15px/22px var(--mf-font);--mf-body-sm:600 13.5px/20px var(--mf-font);
+  --mf-caption:600 12px/16px var(--mf-font);--mf-label:700 13px/18px var(--mf-font);
+  /* 04 spacing additions + mobile shell */
+  --mf-space-10:40px;--mf-space-12:48px;--mf-space-16:64px;
+  --mf-gutter:20px;--mf-card-pad:18px;--mf-section-gap:24px;
+  --mf-shell-max:430px;--mf-shell-ref-w:390px;--mf-shell-ref-h:844px;
+  --mf-content-bottom:calc(var(--mf-nav-h) + env(safe-area-inset-bottom) + 16px);
+  /* motion + z-index */
+  --mf-dur-fast:120ms;--mf-dur-sheet:280ms;--mf-ease-out:cubic-bezier(.2,.8,.2,1);
+  --mf-z-nav:100;--mf-z-fab:110;--mf-z-sheet:200;--mf-z-dialog:300;--mf-z-snackbar:400;--mf-z-tooltip:500;
+  --mf-opacity-disabled:.45;--mf-border-w:1px;--mf-border-w-input:1.5px;
+}
+[data-theme="dark"],.v-theme--dark{
+  --mf-violet:#A78BFA;--mf-violet-bg:#241640;--mf-teal:#2DD4BF;--mf-teal-bg:#0C2B29;
+  --mf-pink:#F472B6;--mf-pink-bg:#33121F;--mf-amber:#FBBF24;
+  --mf-investment:#A78BFA;--mf-investment-bg:#241640;--mf-transfer:#60A5FA;--mf-transfer-bg:#14264A;
+  --mf-family:#F472B6;--mf-family-bg:#33121F;--mf-card:#FBBF24;--mf-card-bg:#33260B;
+  --mf-refund:#2DD4BF;--mf-refund-bg:#0C2B29;--mf-success:#4ADE80;--mf-success-bg:#12291B;
+  --mf-error:#F87171;--mf-error-bg:#33161A;
+  --mf-chart-1:#818CF8;--mf-chart-2:#2DD4BF;--mf-chart-3:#FBBF24;--mf-chart-4:#F472B6;
+  --mf-chart-5:#A78BFA;--mf-chart-6:#60A5FA;--mf-chart-7:#64748B;
+  --mf-chart-track:#1E2742;--mf-chart-grid:#232C47;--mf-scrim:rgba(0,0,0,.6);
+}

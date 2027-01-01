@@ -1,0 +1,150 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfButton,
+ MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
+ MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressRing,
+ MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
+ MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
+ MfAccountCard, mfIconNames } from '../ui'
+const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), sheet=ref(false)
+const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
+const chip=ref('All')
+const cats=[{value:'groceries',label:'Groceries',icon:'bag'},{value:'food',label:'Food',icon:'utensils'},
+ {value:'transport',label:'Transport',icon:'car'},{value:'bills',label:'Bills',icon:'zap'},
+ {value:'health',label:'Health',icon:'heart'},{value:'subs',label:'Subscriptions',icon:'repeat'},
+ {value:'goals',label:'Goals',icon:'target'},{value:'other',label:'Other',icon:'more'}]
+const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#4338CA'],['Primary 50','#EEF0FE'],
+ ['Income','#16A34A'],['Expense','#DC2626'],['Savings / Teal','#0D9488'],['Warning','#D97706'],
+ ['Info','#2563EB'],['Violet (AI)','#7C3AED'],['Pink (chart)','#EC4899'],['Text','#0F172A'],
+ ['Text 2','#475569'],['Border','#E5E8F0'],['Background','#F5F6FA'],['Surface','#FFFFFF']]
+</script>
+<template>
+<section class="spec"><h2><span class="no">01</span>Colour</h2>
+ <p class="desc">Indigo primary, neutrals, violet (AI) &amp; teal (savings) accents, semantic money colours. Never colour alone — sign + label always.</p>
+ <div class="swatches"><div class="sw" v-for="[n,h] in swatches" :key="n"><i :style="{background:h}"/><b>{{n}}</b><span>{{h}}</span></div></div>
+ <div class="lbl">Semantic money chips</div><div class="row">
+  <span class="mf-cat-chip" style="background:var(--mf-income-bg);color:var(--mf-income)">+ Income</span>
+  <span class="mf-cat-chip" style="background:var(--mf-expense-bg);color:var(--mf-expense)">− Expense</span>
+  <span class="mf-cat-chip" style="background:var(--mf-savings-bg);color:var(--mf-savings)">Savings</span>
+  <span class="mf-cat-chip" style="background:var(--mf-violet-bg);color:var(--mf-violet)">AI insight</span>
+  <span class="mf-cat-chip">Groceries</span></div></section>
+
+<section class="spec"><h2><span class="no">02–03</span>Typography &amp; weights</h2>
+ <p class="desc">Manrope 400/500/600/700/800. Amounts always tabular-nums, Indian grouping (₹1,24,580).</p>
+ <div class="mf-display mf-num">₹1,24,580.42</div><div class="mf-title-lg">Free to spend</div>
+ <div class="mf-title">Transactions</div><div class="mf-heading">Heading 17/700</div>
+ <p class="mf-body">Body 15/22 — your December spending is ₹41,236 across 86 transactions.</p>
+ <p class="mf-body-sm">Body small 13.5/600 · <span class="mf-caption">CAPTION 12/16</span></p>
+ <p class="mf-overline">Overline label</p></section>
+
+<section class="spec"><h2><span class="no">04–05</span>Spacing, radius &amp; elevation</h2>
+ <p class="desc">4pt spacing scale · gutter 20 · card padding 18 · radius 8/12/16/20/24/full · calm shadows, lift only when clickable.</p>
+ <div class="row"><span v-for="r in [8,12,16,20,24]" :key="r" :style="{width:'64px',height:'64px',background:'var(--mf-primary-50)',border:'1.5px solid var(--mf-primary-200)',borderRadius:r+'px',display:'grid',placeItems:'center',font:'700 12px var(--mf-mono)'}">{{r}}</span></div>
+ <div class="row" style="margin-top:16px">
+  <span class="mf-card" style="padding:14px 18px">shadow-sm</span>
+  <span class="mf-card" style="padding:14px 18px;box-shadow:var(--mf-shadow-md)">shadow-md</span>
+  <span class="mf-card" style="padding:14px 18px;box-shadow:var(--mf-shadow-lg)">shadow-lg</span></div></section>
+
+<section class="spec"><h2><span class="no">06</span>Buttons <span class="anno">height 52 · radius 16 · padding-x 22 · label 15/700 · min target 44</span></h2>
+ <p class="desc">One primary button per screen. Destructive actions are never primary-styled until confirmed. Pressed state scales to 98%. Hover (desktop) = darker + lift.</p>
+ <div class="grid2"><div><div class="lbl">Primary / Secondary / Outline / Ghost</div>
+  <div class="row"><MfButton>Save transaction</MfButton><MfButton variant="secondary">Add money</MfButton>
+  <MfButton variant="outline">Cancel</MfButton><MfButton variant="ghost">Skip for now</MfButton></div></div>
+ <div><div class="lbl">Destructive / Success / AI</div>
+  <div class="row"><MfButton variant="danger"><MfIcon name="trash" :size="18"/>Delete</MfButton>
+  <MfButton variant="danger-soft">Remove account</MfButton>
+  <MfButton variant="success"><MfIcon name="check" :size="18"/>Confirm payment</MfButton>
+  <MfButton variant="ai"><MfIcon name="sparkles" :size="18"/>Ask AI</MfButton></div></div></div>
+ <div class="grid2"><div><div class="lbl">With icon · small (40px)</div>
+  <div class="row"><MfButton size="xs"><MfIcon name="plus" :size="16"/>New goal</MfButton>
+  <MfButton size="xs" variant="outline"><MfIcon name="download" :size="16"/>Export CSV</MfButton>
+  <MfButton size="xs" variant="secondary"><MfIcon name="sparkles" :size="16"/>Ask AI</MfButton></div></div>
+ <div><div class="lbl">Loading / Disabled</div>
+  <div class="row"><MfButton loading>Saving…</MfButton><MfButton disabled>Save transaction</MfButton>
+  <MfButton variant="outline" disabled>Export</MfButton></div></div></div>
+ <div class="lbl">Full-width (form submit) · Icon buttons (44 × 44) · FAB (60 × 60, radius 20)</div>
+ <div class="row" style="align-items:center"><div style="flex:1;min-width:240px"><MfButton block>Continue</MfButton></div>
+  <MfIconButton icon="search" label="Search"/><MfIconButton icon="bell" label="Notifications" :badge="3"/>
+  <MfIconButton icon="pencil" label="Edit"/><MfIconButton icon="more" label="More"/>
+  <span style="padding-top:28px"><MfFab centre/></span><MfAvatar name="Ramesh"/><MfBadge :count="3"/></div></section>
+
+<section class="spec"><h2><span class="no">07–08</span>Inputs &amp; selectors <span class="anno">input height 54 · radius 16 · 16px text (no iOS zoom)</span></h2>
+ <p class="desc">Indigo focus ring, error = red border + message, labels always visible.</p>
+ <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
+  <MfAmountField v-model="amt"/><MfTextField v-model="name" label="Merchant"/>
+  <MfSearchField v-model="q"/>
+  <MfSelect label="Paid from" v-model="acct" :options="[{value:'hdfc',label:'HDFC Bank ····4821'},{value:'sbi',label:'SBI Savings ····9034'}]"/></div>
+ <div style="display:flex;flex-direction:column;gap:16px">
+  <MfSegmentedControl v-model="seg" :options="['Expense','Income','Transfer'].map(v=>({value:v,label:v}))"/>
+  <div class="row" style="justify-content:space-between"><span class="mf-body-sm">Budget alerts</span><MfSwitch v-model="sw" label="Budget alerts"/></div>
+  <MfRadioCard title="HDFC Bank ····4821" subtitle="Balance ₹98,240" :checked="acct==='hdfc'" @select="acct='hdfc'"/>
+  <div class="row"><MfStepper v-model="step"/>
+   <MfChip v-for="c in ['All','Income','Expenses']" :key="c" :selected="chip===c" @click="chip=c">{{c}}</MfChip></div>
+  <MfCategoryGrid v-model="cat" :categories="cats"/></div></div></section>
+
+<section class="spec"><h2><span class="no">09–10</span>Sheets &amp; dialogs</h2>
+ <p class="desc">Bottom sheet radius 24 top, handle bar, safe-area padding. Dialogs centred, destructive confirm in red.</p>
+ <div class="row"><MfButton variant="secondary" @click="sheet=true">Open add-transaction sheet</MfButton>
+ <MfButton variant="outline" @click="dlg=true">Open delete dialog</MfButton></div>
+ <div v-if="sheet" class="mf-scrim" @click.self="sheet=false" style="display:flex;align-items:flex-end;justify-content:center">
+  <div class="mf-sheet" style="width:min(430px,100%)"><div class="mf-sheet__handle"/>
+   <div class="mf-title" style="margin-bottom:14px">Add expense</div>
+   <MfAmountField v-model="amt"/>
+   <div style="height:14px"/><MfCategoryGrid v-model="cat" :categories="cats"/>
+   <div style="height:18px"/><MfButton block @click="sheet=false">Save transaction</MfButton></div></div>
+ <MfDialog :open="dlg" danger title="Delete this transaction?" confirm="Delete"
+  body="“BigBasket −₹1,248” will be removed and your December totals will update."
+  @close="dlg=false" @confirm="dlg=false"/></section>
+
+<section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 18 · border + shadow-sm</span></h2>
+ <div class="grid2"><div style="display:flex;flex-direction:column;gap:14px">
+  <MfSummaryCard hero label="Free to spend · Dec" value="₹22,359" sub="Income − expenses − savings − investments"/>
+  <MfAccountCard name="HDFC Bank" last4="4821" balance="₹98,240.18" delta="▲ ₹12,400 this month"/>
+  <MfGoalCard title="Emergency Fund" saved="₹1,44,000" target="₹2,00,000" :percent="72"/></div>
+ <div class="mf-card" style="padding:4px 0;height:fit-content">
+  <MfTransactionRow title="Swiggy" meta="Food · Yesterday" amount="−₹486" icon="utensils"/>
+  <MfTransactionRow title="Salary — TCS" meta="Income · 1 Dec" amount="+₹75,000" kind="income" icon="briefcase"/>
+  <MfTransactionRow title="BigBasket" meta="Groceries · Today" amount="−₹1,248" icon="bag"/>
+  <MfTransactionRow title="SIP — Index Fund" meta="Investments · 5 Dec" amount="−₹10,000" kind="savings" icon="chart"/>
+ </div></div></section>
+
+<section class="spec"><h2><span class="no">12–13</span>Progress &amp; charts</h2>
+ <p class="desc">Budget bar with pace marker (where you should be by today). Chart palette: indigo, teal, amber, pink, violet, blue, slate.</p>
+ <div style="display:flex;flex-direction:column;gap:14px;max-width:560px">
+  <MfBudgetBar label="Dining out" spent="₹5,520" budget="₹6,000" :percent="92" :pace="90"/>
+  <MfBudgetBar label="Groceries" spent="₹8,420" budget="₹12,000" :percent="70" :pace="90"/>
+  <MfBudgetBar label="Shopping" spent="₹6,300" budget="₹5,000" :percent="126" :pace="90"/></div>
+ <div class="row" style="margin:18px 0"><MfProgressRing :percent="72" label="saved"/><MfSparkline :data="[3,5,4,7,6,9]"/></div>
+ <div class="grid2">
+  <section class="mf-chart-card"><MfBarChart :data="[['Mon',1240],['Tue',860],['Wed',1980],['Thu',2840],['Fri',1620],['Sat',2210],['Sun',880]].map(([label,value])=>({label:label as string,value:value as number}))"/></section>
+  <section class="mf-chart-card"><MfDonutChart centre-value="₹41,236" centre-label="Dec spending"
+   :data="[{label:'Food & Groceries',value:14020},{label:'Housing & Bills',value:11546},{label:'Transport',value:7422},{label:'Shopping',value:4948},{label:'Other',value:3300}]"/></section>
+  <section class="mf-chart-card"><MfLineChart :data="[90,96,94,105,112,124]" end-label="₹1,24,580"/></section>
+ </div></section>
+
+<section class="spec"><h2><span class="no">14</span>Navigation</h2>
+ <p class="desc">Tabs with indigo underline; bottom nav 68px + safe-area, centre + FAB (see Screens tab for the live nav).</p>
+ <MfTabs v-model="tab" :tabs="['Overview','Budgets','Goals','Reports']"/></section>
+
+<section class="spec"><h2><span class="no">15–18</span>Empty, loading, error &amp; success states</h2>
+ <p class="desc">Never a blank screen: every state explains what happened and offers a recovery action.</p>
+ <div style="display:flex;flex-direction:column;gap:14px">
+  <MfOfflineBanner :queued="2"/>
+  <MfBanner kind="warning" title="Budget almost reached">Dining is at 92% of ₹6,000.</MfBanner>
+  <MfBanner kind="success" title="Import completed">86 transactions imported from HDFC statement.</MfBanner>
+  <div class="grid2"><MfEmptyState title="No transactions yet" message="Add your first expense or connect an account."/>
+  <MfErrorState/></div>
+  <MfSkeleton :rows="2"/>
+  <div class="mf-snackbar"><MfIcon name="check" :size="18"/>Transaction saved<span style="margin-left:auto;color:#A5A9F6;font-weight:800">Undo</span></div>
+ </div></section>
+
+<section class="spec"><h2><span class="no">19</span>Dark mode tokens</h2>
+ <p class="desc">Same components, swapped tokens. Use the moon toggle (top right) — it switches BOTH the CSS tokens and the Vuetify theme together.</p>
+ <div class="row"><MfButton>Primary</MfButton><MfButton variant="secondary">Secondary</MfButton>
+ <MfButton variant="outline">Outline</MfButton><span class="mf-cat-chip">Chip</span></div></section>
+
+<section class="spec"><h2><span class="no">Icons</span>Iconography <span class="anno">{{mfIconNames.length}} icons · 24px grid · stroke 1.8</span></h2>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px;text-align:center">
+  <span v-for="n in mfIconNames" :key="n" class="mf-caption"><MfIcon :name="n" style="display:block;margin:0 auto 5px"/>{{n}}</span>
+ </div></section>
+</template>

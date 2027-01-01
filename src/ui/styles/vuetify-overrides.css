@@ -1,0 +1,93 @@
+/* KEY FILE: why tokens alone failed — Vuetify paints a grey overlay (::before opacity)
+   + its own ripple/elevation/radius/uppercase. These overrides remove that layer and
+   replace it with the design-system states. Import AFTER 'vuetify/styles'. */
+/* ---- Buttons ---- */
+.v-btn{font-family:var(--mf-font);text-transform:none;letter-spacing:0;font-weight:700;border-radius:var(--mf-r-lg);min-height:48px;transition:background var(--mf-dur) var(--mf-ease),transform 100ms var(--mf-ease),box-shadow var(--mf-dur) var(--mf-ease)}
+.v-btn .v-btn__overlay{opacity:0 !important}              /* kill washed-out grey hover */
+.v-btn .v-btn__underlay{opacity:0 !important}
+.v-btn .v-ripple__animation{color:rgba(255,255,255,.35)}  /* ripple tinted, not grey */
+.v-btn--variant-flat.bg-primary,.v-btn.bg-primary{background:var(--mf-primary-600);color:#fff;box-shadow:var(--mf-shadow-primary)}
+@media(hover:hover) and (pointer:fine){
+ .v-btn.bg-primary:hover{background:var(--mf-primary-700);transform:translateY(-1px);box-shadow:0 12px 24px rgba(79,70,229,.32)}
+ .v-btn--variant-tonal:hover{background:var(--mf-primary-100)}
+ .v-btn--variant-outlined:hover{background:var(--mf-surface-2)}
+ .v-btn--variant-text:hover{background:var(--mf-primary-50)}
+ .v-btn--icon:hover{background:var(--mf-surface-3)}
+}
+.v-btn:active{transform:scale(.98)}                        /* design-system pressed state */
+.v-btn.bg-primary:active{background:var(--mf-primary-800);box-shadow:none}
+.v-btn:focus-visible{outline:2px solid var(--mf-primary-500);outline-offset:2px}
+.v-btn--disabled,.v-btn[disabled]{opacity:.45;box-shadow:none;transform:none}
+.v-btn--variant-tonal{background:var(--mf-primary-50);color:var(--mf-primary-700)}
+.v-btn--variant-outlined{border:1.5px solid var(--mf-border);color:var(--mf-text)}
+.v-btn--variant-text{color:var(--mf-primary-600)}
+/* ---- Cards: flat calm, lift only when clickable ---- */
+.v-card{border-radius:var(--mf-r-xl);border:1px solid var(--mf-border);box-shadow:var(--mf-shadow-sm);background:var(--mf-surface);color:var(--mf-text);font-family:var(--mf-font)}
+.v-card .v-card__overlay{opacity:0 !important}
+@media(hover:hover){.v-card--link:hover,.v-card[href]:hover{box-shadow:var(--mf-shadow-md);transform:translateY(-1px)}}
+.v-card--link:active{transform:scale(.99)}
+/* ---- Chips ---- */
+.v-chip{font-family:var(--mf-font);font-weight:700;border-radius:var(--mf-r-full);min-height:36px}
+.v-chip .v-chip__overlay{opacity:0 !important}
+.v-chip--selected{background:var(--mf-primary-600);color:#fff}
+.v-chip:active{transform:scale(.96)}
+/* ---- Inputs: 16px stops iOS zoom; indigo focus ring like design system ---- */
+.v-text-field .v-field,.v-select .v-field,.v-textarea .v-field{border-radius:var(--mf-r-lg);font-family:var(--mf-font)}
+.v-field input,.v-field textarea{font-size:16px;font-weight:600}
+.v-field--focused .v-field__outline{color:var(--mf-primary-500)}
+.v-field--focused{box-shadow:0 0 0 3px var(--mf-primary-100)}
+.v-input--error .v-field--focused{box-shadow:0 0 0 3px var(--mf-expense-bg)}
+/* ---- Lists ---- */
+.v-list{background:transparent;font-family:var(--mf-font)}
+.v-list-item{min-height:64px;border-radius:var(--mf-r-md)}
+.v-list-item .v-list-item__overlay{opacity:0 !important}
+@media(hover:hover){.v-list-item:hover{background:var(--mf-surface-2)}}
+.v-list-item:active{background:var(--mf-surface-3)}
+.v-list-item--active{background:var(--mf-primary-50);color:var(--mf-primary-700)}
+/* ---- Bottom navigation / tabs / switch / progress ---- */
+.v-bottom-navigation{height:calc(var(--mf-nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--mf-surface);border-top:1px solid var(--mf-border);box-shadow:none}
+.v-bottom-navigation .v-btn{border-radius:0;min-height:48px;color:var(--mf-text-3)}
+.v-bottom-navigation .v-btn--active{color:var(--mf-primary-600)}
+.v-bottom-navigation .v-btn__overlay{opacity:0 !important}
+.v-tab{text-transform:none;letter-spacing:0;font-weight:700;font-family:var(--mf-font)}
+.v-progress-linear{border-radius:var(--mf-r-full);overflow:hidden}
+.v-switch .v-switch__track{opacity:1;background:var(--mf-border-strong)}
+.v-switch .v-selection-control--dirty .v-switch__track{background:var(--mf-primary-600)}
+/* ---- Overlays ---- */
+.v-dialog .v-overlay__content>.v-card{border-radius:var(--mf-r-2xl)}
+.v-bottom-sheet .v-overlay__content>.v-card{border-radius:var(--mf-r-2xl) var(--mf-r-2xl) 0 0}
+.v-snackbar .v-snackbar__wrapper{background:#0F172A;color:#F1F5F9;border-radius:var(--mf-r-lg);box-shadow:var(--mf-shadow-lg);font-family:var(--mf-font);margin-bottom:calc(var(--mf-nav-h) + 16px)}
+@media(prefers-reduced-motion:reduce){.v-btn,.v-card,.v-chip{transition:none}}
+
+/* ==== FIDELITY LAYER (reference app) ====
+   Why Antigravity's gallery looked different: plain `.mf-btn` (specificity 0,1,0)
+   ties with Vuetify's `.v-btn`, so whichever stylesheet loaded LAST won height/
+   radius/padding/font — Vuetify defaults (36px, radius 4-8, uppercase, grey
+   overlay) leaked through. These `.v-btn.mf-btn` rules (0,2,0) always win,
+   regardless of import order. Do not remove. */
+.v-btn.mf-btn{height:52px;min-height:52px;padding:0 22px;border-radius:16px;
+ font:700 15px/1 var(--mf-font);letter-spacing:0;text-transform:none;border:1.5px solid transparent}
+.v-btn.mf-btn--xs{height:40px;min-height:40px;padding:0 14px;font-size:13px;border-radius:12px}
+.v-btn.mf-btn--sm{height:48px;min-height:48px;padding:0 16px;font-size:13.5px}
+.v-btn.mf-btn--lg{height:56px;min-height:56px}
+.v-btn.mf-btn--primary{background:var(--mf-primary-600);color:#fff;box-shadow:var(--mf-shadow-primary)}
+.v-btn.mf-btn--secondary{background:var(--mf-primary-50);color:var(--mf-primary-700);border-color:var(--mf-primary-100);box-shadow:none}
+.v-btn.mf-btn--outline{background:var(--mf-surface);color:var(--mf-text);border-color:var(--mf-border);box-shadow:none}
+.v-btn.mf-btn--ghost{background:transparent;color:var(--mf-primary-600);box-shadow:none}
+.v-btn.mf-btn--danger{background:var(--mf-expense);color:#fff;box-shadow:none}
+.v-btn.mf-btn--danger-soft{background:var(--mf-expense-bg);color:var(--mf-expense);box-shadow:none}
+.v-btn.mf-btn--success{background:var(--mf-income);color:#fff;box-shadow:none}
+.v-btn.mf-btn--ai{background:var(--mf-grad-ai);color:#fff;box-shadow:none}
+.v-btn.mf-btn--icon{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:var(--mf-surface);color:var(--mf-text-2);border-color:var(--mf-border)}
+@media(hover:hover) and (pointer:fine){
+ .v-btn.mf-btn--primary:hover{background:var(--mf-primary-700);transform:translateY(-1px);box-shadow:0 12px 24px rgba(79,70,229,.32)}
+ .v-btn.mf-btn--secondary:hover{background:var(--mf-primary-100)}
+ .v-btn.mf-btn--outline:hover,.v-btn.mf-btn--icon:hover{background:var(--mf-surface-2)}
+ .v-btn.mf-btn--ghost:hover{background:var(--mf-primary-50)}
+ .v-btn.mf-btn--danger:hover,.v-btn.mf-btn--success:hover{filter:brightness(.94);transform:translateY(-1px)}
+}
+.v-btn.mf-btn:active{transform:scale(.98);box-shadow:none}
+.v-btn.mf-btn--primary:active{background:var(--mf-primary-800)}
+.v-btn.mf-btn:focus-visible{outline:2px solid var(--mf-primary-500);outline-offset:2px}
+.v-btn.mf-btn.v-btn--disabled{opacity:.45;box-shadow:none}
+.v-btn.mf-btn .v-btn__content{gap:8px}
