@@ -14,7 +14,7 @@ defineEmits<{'update:modelValue':[string];add:[]}>()
   @click="$emit('update:modelValue',i.value)"><span class="mf-bottom-nav__ic"><MfIcon :name="(i.icon as any)" :size="23"/>
   <span v-if="i.badge" class="mf-badge mf-bottom-nav__badge">{{i.badge}}</span></span>{{i.label}}</button>
  <span style="display:grid;place-items:center"><button class="mf-fab mf-fab--centre" aria-label="Add transaction"
-  @click="$emit('add')"><MfIcon name="plus" :size="28"/></button></span>
+  @click="$emit('add')"><MfIcon name="plus" :size="26"/></button></span>
  <button v-for="i in items.slice(2)" :key="i.value" :class="{'is-active':modelValue===i.value}"
   :aria-current="modelValue===i.value?'page':undefined"
   @click="$emit('update:modelValue',i.value)"><span class="mf-bottom-nav__ic"><MfIcon :name="(i.icon as any)" :size="23"/>
