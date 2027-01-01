@@ -4,4 +4,4 @@ defineEmits<{click:[MouseEvent]}>()
 </script>
 <template><v-btn variant="flat" :ripple="false" elevation="0"
  :class="['mf-btn',`mf-btn--${variant}`,size!=='md'?`mf-btn--${size}`:'',block?'mf-btn--block':'',loading?'is-loading':'']"
- :disabled="disabled||loading" :block="block" @click="$emit('click',$event)"><slot/></v-btn></template>
+ :disabled="disabled||loading" :aria-disabled="disabled||loading||undefined" :block="block" @click="!(disabled||loading)&&$emit('click',$event)"><slot/></v-btn></template>

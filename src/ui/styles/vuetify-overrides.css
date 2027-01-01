@@ -8,16 +8,16 @@
 .v-btn .v-ripple__animation{color:rgba(255,255,255,.35)}  /* ripple tinted, not grey */
 .v-btn--variant-flat.bg-primary,.v-btn.bg-primary{background:var(--mf-primary-600);color:#fff;box-shadow:var(--mf-shadow-primary)}
 @media(hover:hover) and (pointer:fine){
- .v-btn.bg-primary:hover{background:var(--mf-primary-700);transform:none;box-shadow:0 12px 24px rgba(79,70,229,.32)}
- .v-btn--variant-tonal:hover{background:var(--mf-primary-100)}
- .v-btn--variant-outlined:hover{background:var(--mf-surface-2)}
- .v-btn--variant-text:hover{background:var(--mf-primary-50)}
- .v-btn--icon:hover{background:var(--mf-surface-3)}
+ .v-btn.bg-primary:not(.v-btn--disabled):hover{background:var(--mf-primary-700);transform:none;box-shadow:0 12px 24px rgba(79,70,229,.32)}
+ .v-btn--variant-tonal:not(.v-btn--disabled):hover{background:var(--mf-primary-100)}
+ .v-btn--variant-outlined:not(.v-btn--disabled):hover{background:var(--mf-surface-2)}
+ .v-btn--variant-text:not(.v-btn--disabled):hover{background:var(--mf-primary-50)}
+ .v-btn--icon:not(.v-btn--disabled):hover{background:var(--mf-surface-3)}
 }
-.v-btn:active{transform:scale(.98)}                        /* design-system pressed state */
-.v-btn.bg-primary:active{background:var(--mf-primary-800);box-shadow:none}
+.v-btn:not(.v-btn--disabled):active{transform:scale(.98)}                        /* design-system pressed state */
+.v-btn.bg-primary:not(.v-btn--disabled):active{background:var(--mf-primary-800);box-shadow:none}
 .v-btn:focus-visible{outline:2px solid var(--mf-primary-500);outline-offset:2px}
-.v-btn--disabled,.v-btn[disabled]{opacity:.45;box-shadow:none;transform:none}
+.v-btn--disabled,.v-btn[disabled]{opacity:.45;box-shadow:none;transform:none;filter:none;cursor:not-allowed;pointer-events:none}
 .v-btn--variant-tonal{background:var(--mf-primary-50);color:var(--mf-primary-700)}
 .v-btn--variant-outlined{border:1.5px solid var(--mf-border);color:var(--mf-text)}
 .v-btn--variant-text{color:var(--mf-primary-600)}
@@ -80,17 +80,21 @@
 .v-btn.mf-btn--ai{background:var(--mf-grad-ai);color:#fff;box-shadow:none}
 .v-btn.mf-btn--icon{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;background:var(--mf-surface);color:var(--mf-text-2);border-color:var(--mf-border)}
 @media(hover:hover) and (pointer:fine){
- .v-btn.mf-btn:hover{transform:none}
- .v-btn.mf-btn--primary:hover{background:var(--mf-primary-700);transform:none;box-shadow:0 12px 24px rgba(79,70,229,.32)}
- .v-btn.mf-btn--secondary:hover{background:var(--mf-primary-100)}
- .v-btn.mf-btn--outline:hover,.v-btn.mf-btn--icon:hover{background:var(--mf-surface-2)}
- .v-btn.mf-btn--ghost:hover{background:var(--mf-primary-50)}
- .v-btn.mf-btn--danger:hover,.v-btn.mf-btn--success:hover,.v-btn.mf-btn--ai:hover{filter:brightness(.94);transform:none}
+ .v-btn.mf-btn:not(.v-btn--disabled):hover{transform:none}
+ .v-btn.mf-btn--primary:not(.v-btn--disabled):hover{background:var(--mf-primary-700);transform:none;box-shadow:0 12px 24px rgba(79,70,229,.32)}
+ .v-btn.mf-btn--secondary:not(.v-btn--disabled):hover{background:var(--mf-primary-100)}
+ .v-btn.mf-btn--outline:not(.v-btn--disabled):hover,.v-btn.mf-btn--icon:not(.v-btn--disabled):hover{background:var(--mf-surface-2)}
+ .v-btn.mf-btn--ghost:not(.v-btn--disabled):hover{background:var(--mf-primary-50)}
+ .v-btn.mf-btn--danger:not(.v-btn--disabled):hover,.v-btn.mf-btn--success:not(.v-btn--disabled):hover,.v-btn.mf-btn--ai:not(.v-btn--disabled):hover{filter:brightness(.94);transform:none}
 }
-.v-btn.mf-btn:active{transform:scale(.98);box-shadow:none}
-.v-btn.mf-btn--primary:active{background:var(--mf-primary-800)}
+.v-btn.mf-btn:not(.v-btn--disabled):active{transform:scale(.98);box-shadow:none}
+.v-btn.mf-btn--primary:not(.v-btn--disabled):active{background:var(--mf-primary-800)}
 .v-btn.mf-btn:focus-visible{outline:2px solid var(--mf-primary-500);outline-offset:2px}
-.v-btn.mf-btn.v-btn--disabled{opacity:.45;box-shadow:none}
+/* Disabled = design section 06 exactly: 45% opacity, cursor not-allowed, pointer-events none,
+   no hover/press/ripple. Specificity (0,3,0) beats Vuetify's flat-disabled grey wash (0,2,0),
+   so variant colours stay and only fade. Loading overrides opacity back to solid below. */
+.v-btn.mf-btn.v-btn--disabled,.v-btn.mf-btn[disabled],.v-btn.mf-btn:disabled{opacity:.45;box-shadow:none;transform:none;filter:none;cursor:not-allowed;pointer-events:none}
+.v-btn.mf-btn.v-btn--disabled .v-btn__overlay{opacity:0 !important}
 .v-btn.mf-btn .v-btn__content{gap:8px}
 
 .v-btn.mf-btn.is-loading{opacity:1} /* loading stays solid like design; disabled fade is for disabled only */

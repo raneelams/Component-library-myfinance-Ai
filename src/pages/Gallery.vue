@@ -46,7 +46,7 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <span class="mf-card" style="padding:14px 18px;box-shadow:var(--mf-shadow-lg)">shadow-lg</span></div></section>
 
 <section class="spec"><h2><span class="no">06</span>Buttons <span class="anno">height 52 · radius 16 · padding-x 22 · label 15/700 · min target 44</span></h2>
- <p class="desc">One primary button per screen. Destructive actions are never primary-styled until confirmed. Pressed state scales to 98%. Hover (desktop) = darker + lift.</p>
+ <p class="desc">One primary button per screen. Destructive actions are never primary-styled until confirmed. Pressed state scales to 98%. Hover (desktop) = darker + shadow, zero movement. Disabled = 45% opacity, not clickable.</p>
  <div class="grid2"><div><div class="lbl">Primary / Secondary / Outline / Ghost</div>
   <div class="row"><MfButton>Save transaction</MfButton><MfButton variant="secondary">Add money</MfButton>
   <MfButton variant="outline">Cancel</MfButton><MfButton variant="ghost">Skip for now</MfButton></div></div>
@@ -59,7 +59,7 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <div class="row"><MfButton size="xs"><MfIcon name="plus" :size="16"/>New goal</MfButton>
   <MfButton size="xs" variant="outline"><MfIcon name="download" :size="16"/>Export CSV</MfButton>
   <MfButton size="xs" variant="secondary"><MfIcon name="sparkles" :size="16"/>Ask AI</MfButton></div></div>
- <div><div class="lbl">Loading / Disabled</div>
+ <div><div class="lbl">Loading / Disabled (45% · not clickable)</div>
   <div class="row"><MfButton loading>Saving…</MfButton><MfButton disabled>Save transaction</MfButton>
   <MfButton variant="outline" disabled>Export</MfButton></div></div></div>
  <div class="lbl">Full-width (form submit) · Icon buttons (44 × 44) · FAB (60 × 60, radius 20)</div>
