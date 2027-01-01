@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit}
 .mf-fab{width:60px;height:60px;border-radius:20px;background:var(--mf-primary-600);color:#fff;border:0;box-shadow:var(--mf-shadow-primary);display:grid;place-items:center;cursor:pointer;transition:transform 100ms,background var(--mf-dur)}
 @media(hover:hover){.mf-fab:not(:disabled):hover{background:var(--mf-primary-700);transform:none}}
 .mf-fab:not(:disabled):active{transform:scale(.94);background:var(--mf-primary-800)}
-.mf-card{background:var(--mf-surface);border:1px solid var(--mf-border);border-radius:var(--mf-r-xl);padding:18px;box-shadow:var(--mf-shadow-sm);transition:box-shadow var(--mf-dur),transform var(--mf-dur)}
+.mf-card{background:var(--mf-surface);border:1px solid var(--mf-border);border-radius:var(--mf-card-radius);padding:var(--mf-card-padding);box-shadow:var(--mf-shadow-sm);transition:box-shadow var(--mf-dur),transform var(--mf-dur)}
 .mf-card--clickable{cursor:pointer}.mf-card--clickable:active{transform:scale(.99)}
 .mf-input{width:100%;height:var(--mf-input-h);border:1.5px solid var(--mf-border);border-radius:var(--mf-r-lg);background:var(--mf-surface);color:var(--mf-text);font:600 16px var(--mf-font);padding:0 16px;transition:border-color var(--mf-dur),box-shadow var(--mf-dur)}
 .mf-input:focus{outline:none;border-color:var(--mf-primary-500);box-shadow:0 0 0 3px var(--mf-primary-100)}
@@ -46,7 +46,7 @@ button,input,select,textarea{font:inherit}
 .mf-chip.is-selected{background:var(--mf-primary-600);border-color:var(--mf-primary-600);color:#fff}
 .mf-chip:active{transform:scale(.96)}
 .mf-cat-chip{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:3px 9px;border-radius:var(--mf-r-full);background:var(--mf-primary-50);color:var(--mf-primary-700);font:800 11px var(--mf-font);white-space:nowrap}
-.mf-list-item{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;background:var(--mf-surface);border:0;width:100%;text-align:left;cursor:pointer;font-family:var(--mf-font);color:var(--mf-text);transition:background var(--mf-dur)}
+.mf-list-item{display:flex;align-items:center;gap:12px;min-height:var(--mf-list-row-min);padding:10px var(--mf-card-padding);background:var(--mf-surface);border:0;width:100%;text-align:left;cursor:pointer;font-family:var(--mf-font);color:var(--mf-text);transition:background var(--mf-dur)}
 .mf-list-item:active{background:var(--mf-surface-3)}
 .mf-progress{height:8px;border-radius:var(--mf-r-full);background:var(--mf-surface-3);overflow:hidden}
 .mf-progress>span{display:block;height:100%;border-radius:inherit;background:var(--mf-primary-600);transition:width 400ms var(--mf-ease)}
@@ -378,8 +378,8 @@ textarea.mf-input{height:auto;min-height:96px;padding:14px 16px;resize:vertical}
   .mf-snackbar-up-enter-from,.mf-snackbar-up-leave-to{transform:translateX(-50%)}
 }
 
-/* 11 cards & lists (screenshot-exact): account / budget / list cards radius 20 padding 20 */
-.mf-account-card,.mf-budget-card{padding:20px;display:flex;flex-direction:column}
+/* 11 cards & lists: radius 20 · padding 18 · list row ≥64px (tokens --mf-card-radius/--mf-card-padding/--mf-list-row-min) */
+.mf-account-card,.mf-budget-card{display:flex;flex-direction:column}
 .mf-account-card__name{font:700 16px var(--mf-font);color:var(--mf-text);flex:1;min-width:0}
 .mf-account-card__last4{font:600 13px var(--mf-mono);color:var(--mf-text-3);letter-spacing:.04em}
 .mf-account-card__balance{font:800 28px/1.15 var(--mf-font);letter-spacing:-.02em;color:var(--mf-text);margin-top:18px}
@@ -394,8 +394,8 @@ textarea.mf-input{height:auto;min-height:96px;padding:14px 16px;resize:vertical}
 .mf-budget-card__note{margin:10px 0 0;font:700 14px var(--mf-font);color:var(--mf-text-2)}
 .mf-budget-card__note.is-warn{color:var(--mf-warning)}
 .mf-budget-card__note.is-over{color:var(--mf-expense)}
-.mf-list-card{padding:6px 0;overflow:hidden}
+.mf-list-card{padding:6px 0;overflow:hidden} /* rows carry the 18px horizontal card padding */
 .mf-list-card .mf-list-item{position:relative;background:transparent}
-.mf-list-card .mf-list-item + .mf-list-item::before{content:"";position:absolute;top:0;left:72px;right:16px;height:1px;background:var(--mf-border)}
+.mf-list-card .mf-list-item + .mf-list-item::before{content:"";position:absolute;top:0;left:74px;right:var(--mf-card-padding);height:1px;background:var(--mf-border)}
 .mf-list-item__title{font:700 15.5px var(--mf-font);color:var(--mf-text);display:block}
 .mf-list-item__chev{color:var(--mf-text-3);flex:none}

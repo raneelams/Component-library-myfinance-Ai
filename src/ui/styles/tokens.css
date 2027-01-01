@@ -38,6 +38,7 @@
   --mf-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
   --mf-space-1:4px;--mf-space-2:8px;--mf-space-3:12px;--mf-space-4:16px;--mf-space-5:20px;--mf-space-6:24px;--mf-space-8:32px;
   --mf-text-xs:11px;--mf-text-sm:13px;--mf-text-base:15px;--mf-text-lg:17px;--mf-text-xl:20px;--mf-text-2xl:24px;--mf-text-hero:34px;
+  --mf-card-radius:20px;--mf-card-padding:18px;--mf-list-row-min:64px;
   --mf-touch:48px;--mf-btn-h:52px;--mf-input-h:54px;--mf-nav-h:68px;
   --mf-ease:cubic-bezier(.16,1,.3,1);--mf-dur:160ms;
 }

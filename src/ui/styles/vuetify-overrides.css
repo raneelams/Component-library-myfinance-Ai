@@ -27,7 +27,7 @@
 .v-btn--variant-outlined{border:1.5px solid var(--mf-border);color:var(--mf-text)}
 .v-btn--variant-text{color:var(--mf-primary-600)}
 /* ---- Cards: flat calm, lift only when clickable ---- */
-.v-card{border-radius:var(--mf-r-xl);border:1px solid var(--mf-border);box-shadow:var(--mf-shadow-sm);background:var(--mf-surface);color:var(--mf-text);font-family:var(--mf-font)}
+.v-card{border-radius:var(--mf-card-radius);border:1px solid var(--mf-border);box-shadow:var(--mf-shadow-sm);background:var(--mf-surface);color:var(--mf-text);font-family:var(--mf-font)}
 .v-card .v-card__overlay{opacity:0 !important}
 @media(hover:hover){.v-card--link:hover,.v-card[href]:hover{box-shadow:var(--mf-shadow-md);transform:translateY(-1px)}}
 .v-card--link:active{transform:scale(.99)}

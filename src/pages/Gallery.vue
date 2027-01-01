@@ -214,7 +214,7 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   body="₹5,000 added to Emergency Fund. You’re now at 72% of your goal."
   @close="dlgSuccess=false" @confirm="dlgSuccess=false"/></section>
 
-<section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 20 · border + shadow-sm</span></h2>
+<section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 18 · list row ≥64px</span></h2>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px">
   <MfAccountCard name="HDFC Bank" last4="4821" balance="₹98,240.18" delta="▲ ₹12,400 this month"/>
   <MfBudgetCard label="Food budget" spent="₹5,520" budget="₹6,000" :percent="92" note="₹480 left · 6 days to go"/>

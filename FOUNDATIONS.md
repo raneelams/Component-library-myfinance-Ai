@@ -17,7 +17,7 @@ body 15/22·500, body-sm 13.5/20·600, caption 12/16·600, mono IBM Plex Mono 12
 Weights: 400 copy, 500 secondary, 600 labels, 700 buttons/headings, 800 amounts/display.
 Amounts: tabular-nums, Indian grouping ₹1,26,425, never below weight 500.
 ## 04–05 Spacing, radius, elevation
-8pt grid 4/8/12/16/20/24/32/40/48/64; gutter 20, card padding 18–20, section gap 24.
+8pt grid 4/8/12/16/20/24/32/40/48/64; gutter 20, card padding 18, section gap 24.
 Radius 8/12/16/20/24/999 (controls 8–12, cards 20, hero/sheets 24–28, pills full).
 Elevation 3 only: sm cards (border+shadow), md menus/FAB, lg sheets/dialogs over 52% scrim.
 ## 06–11 Components
@@ -26,7 +26,7 @@ icon 44×44, FAB 60×60 r20. Inputs h54 r16 border 1.5, focus = primary border +
 primary-50 halo, labels always visible, amount field 66px display type, 16px input
 font (no iOS zoom). Dropdown menu r16 item 46 shadow-lg. Sheets r28 top, grab handle,
 scrim 52%, safe-area padding. Dialogs ≤360 r24 centred, destructive confirm red.
-Cards r20 pad18, list row ≥64, icon tiles 44×44 r14 semantic tint.
+Cards radius 20 · padding 18 · list row ≥64px, icon tiles 44×44 r14 semantic tint.
 ## 12–13 Progress & charts
 Track 10px r-full animated; indigo normal, teal savings, amber ≥85%, red over;
 always with ₹ amounts; pace marker = % of month elapsed. Ring 118px/11 stroke.
