@@ -9,7 +9,9 @@ import { MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, Mf
  MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
 const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), sheet=ref(false)
 const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
-const chip=ref('All')
+const chip=ref('Expenses')
+const catSel=ref('groceries'), defaultAcct=ref('hdfc')
+const swSummary=ref(false), swHide=ref(true)
 // 07 input states (design-system screenshot values)
 const budget=ref('₹0'), upi=ref('ramesh@okhdfc'), savingsTarget=ref('₹45,000'), pin=ref('12345678')
 // 07 date fields / 08 month + range selectors — sample "today" anchor 28 Dec 2026 (design-system sample data)
@@ -133,12 +135,37 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
 <section class="spec" id="selectors"><h2><span class="no">08</span>Selectors <span class="anno">dropdowns · chips · segmented · switches · month &amp; range</span></h2>
  <p class="desc">Controls you choose an option from. Selected = indigo fill or ring, never colour alone — check icon or label always confirms.</p>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:16px">
-  <MfSelect label="Paid from" v-model="acct" :options="[{value:'hdfc',label:'HDFC Bank ····4821'},{value:'sbi',label:'SBI Savings ····9034'}]"/>
+  <MfSelect label="Category" v-model="catSel" :options="[
+   {value:'groceries',label:'Groceries',icon:'bag',tint:'peach'},
+   {value:'food',label:'Food & Dining',icon:'utensils',tint:'pink'},
+   {value:'transport',label:'Transport',icon:'car',tint:'blue'},
+   {value:'utilities',label:'Utilities',icon:'zap',tint:'violet'},
+   {value:'health',label:'Health',icon:'heart',tint:'teal'}]"/>
+  <MfSelect label="Paid from" v-model="acct" :options="[
+   {value:'hdfc',label:'HDFC Bank ····4821'},{value:'sbi',label:'SBI Savings ····9034'},
+   {value:'icici',label:'ICICI Bank ····2210'},{value:'cash',label:'Cash'}]"/>
   <MfSegmentedControl v-model="seg" :options="['Expense','Income','Transfer'].map(v=>({value:v,label:v}))"/>
-  <div class="row" style="justify-content:space-between"><span class="mf-body-sm">Budget alerts</span><MfSwitch v-model="sw" label="Budget alerts"/></div>
-  <MfRadioCard title="HDFC Bank ····4821" subtitle="Balance ₹98,240" :checked="acct==='hdfc'" @select="acct='hdfc'"/>
-  <div class="row"><MfStepper v-model="step"/>
-   <MfChip v-for="c in ['All','Income','Expenses']" :key="c" :selected="chip===c" @click="chip=c">{{c}}</MfChip></div>
+  <div><div class="lbl" style="margin-top:0">Filter chips (single-select)</div>
+   <div class="row">
+    <MfChip v-for="c in ['All','Income','Expenses','Subscriptions','Goals']" :key="c"
+     :selected="chip===c" @click="chip=c">{{c}}</MfChip></div></div>
+  <div><div class="lbl" style="margin-top:0">Settings switches</div>
+   <div class="mf-setting-row"><div><div class="mf-setting-row__title">Budget alerts</div>
+     <div class="mf-setting-row__sub">Notify at 80% and 100% of budget</div></div>
+    <MfSwitch v-model="sw" label="Budget alerts"/></div>
+   <div class="mf-setting-row"><div><div class="mf-setting-row__title">AI weekly summary</div>
+     <div class="mf-setting-row__sub">Every Sunday, 9 AM</div></div>
+    <MfSwitch v-model="swSummary" label="AI weekly summary"/></div>
+   <div class="mf-setting-row"><div><div class="mf-setting-row__title">Hide balances</div>
+     <div class="mf-setting-row__sub">Blur amounts on Home</div></div>
+    <MfSwitch v-model="swHide" label="Hide balances"/></div></div>
+  <div><div class="lbl" style="margin-top:0">Radio cards — default account</div>
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <MfRadioCard title="HDFC Bank ····4821" subtitle="Balance ₹98,240"
+     :checked="defaultAcct==='hdfc'" @select="defaultAcct='hdfc'"/>
+    <MfRadioCard title="SBI Savings ····9034" subtitle="Balance ₹26,340"
+     :checked="defaultAcct==='sbi'" @select="defaultAcct='sbi'"/></div></div>
+  <div class="row"><MfStepper v-model="step"/></div>
   <MfCategoryGrid v-model="cat" :categories="cats"/></div>
  <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
   <div><div class="lbl">Month selector (dashboard pill)</div>
