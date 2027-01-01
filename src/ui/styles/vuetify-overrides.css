@@ -27,7 +27,7 @@
 .v-btn--variant-outlined{border:1.5px solid var(--mf-border);color:var(--mf-text)}
 .v-btn--variant-text{color:var(--mf-primary-600)}
 /* ---- Cards: flat calm, lift only when clickable ---- */
-.v-card{border-radius:var(--mf-r-xl);border:1px solid var(--mf-border);box-shadow:var(--mf-shadow-sm);background:var(--mf-surface);color:var(--mf-text);font-family:var(--mf-font)}
+.v-card{border-radius:var(--mf-card-radius);border:1px solid var(--mf-border);box-shadow:var(--mf-shadow-sm);background:var(--mf-surface);color:var(--mf-text);font-family:var(--mf-font)}
 .v-card .v-card__overlay{opacity:0 !important}
 @media(hover:hover){.v-card--link:hover,.v-card[href]:hover{box-shadow:var(--mf-shadow-md);transform:translateY(-1px)}}
 .v-card--link:active{transform:scale(.99)}
@@ -62,13 +62,17 @@
 .v-bottom-navigation .v-btn--active{color:var(--mf-primary-600)}
 .v-bottom-navigation .v-btn__overlay{opacity:0 !important}
 .v-tab{text-transform:none;letter-spacing:0;font-weight:700;font-family:var(--mf-font)}
-.v-progress-linear{border-radius:var(--mf-r-full);overflow:hidden}
+/* 12 progress: track 10px radius full animated width, same as .mf-progress */
+.v-progress-linear{height:var(--mf-progress-h)!important;border-radius:var(--mf-r-full);overflow:hidden}
+.v-progress-linear__background{background:var(--mf-surface-3)!important;opacity:1!important}
+.v-progress-linear__determinate{border-radius:var(--mf-r-full);transition:width var(--mf-motion-progress) var(--mf-ease-out)}
+@media(prefers-reduced-motion:reduce){.v-progress-linear__determinate{transition:none}}
 .v-switch .v-switch__track{opacity:1;background:var(--mf-border-strong)}
 .v-switch .v-selection-control--dirty .v-switch__track{background:var(--mf-primary-600)}
 /* ---- Overlays ---- */
 .v-dialog .v-overlay__content>.v-card{border-radius:var(--mf-r-2xl)}
 .v-bottom-sheet .v-overlay__content>.v-card{border-radius:28px 28px 0 0}
-.v-snackbar .v-snackbar__wrapper{background:#0F172A;color:#F1F5F9;border-radius:var(--mf-r-lg);box-shadow:var(--mf-shadow-lg);font-family:var(--mf-font);margin-bottom:calc(var(--mf-nav-h) + 16px)}
+.v-snackbar .v-snackbar__wrapper{background:#131A2E;color:#F1F5F9;border-radius:16px;box-shadow:var(--mf-shadow-lg);font-family:var(--mf-font);margin-bottom:calc(var(--mf-nav-h) + 16px)}
 .v-overlay__scrim{transition:opacity var(--mf-motion-base) var(--mf-ease-standard)}
 @media(prefers-reduced-motion:reduce){.v-btn,.v-card,.v-chip,.v-overlay__scrim{transition:none}}
 

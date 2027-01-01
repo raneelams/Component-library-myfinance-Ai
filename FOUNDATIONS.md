@@ -17,7 +17,7 @@ body 15/22·500, body-sm 13.5/20·600, caption 12/16·600, mono IBM Plex Mono 12
 Weights: 400 copy, 500 secondary, 600 labels, 700 buttons/headings, 800 amounts/display.
 Amounts: tabular-nums, Indian grouping ₹1,26,425, never below weight 500.
 ## 04–05 Spacing, radius, elevation
-8pt grid 4/8/12/16/20/24/32/40/48/64; gutter 20, card padding 18–20, section gap 24.
+8pt grid 4/8/12/16/20/24/32/40/48/64; gutter 20, card padding 18, section gap 24.
 Radius 8/12/16/20/24/999 (controls 8–12, cards 20, hero/sheets 24–28, pills full).
 Elevation 3 only: sm cards (border+shadow), md menus/FAB, lg sheets/dialogs over 52% scrim.
 ## 06–11 Components
@@ -26,15 +26,31 @@ icon 44×44, FAB 60×60 r20. Inputs h54 r16 border 1.5, focus = primary border +
 primary-50 halo, labels always visible, amount field 66px display type, 16px input
 font (no iOS zoom). Dropdown menu r16 item 46 shadow-lg. Sheets r28 top, grab handle,
 scrim 52%, safe-area padding. Dialogs ≤360 r24 centred, destructive confirm red.
-Cards r20 pad18, list row ≥64, icon tiles 44×44 r14 semantic tint.
-## 12–13 Progress & charts
-Track 10px r-full animated; indigo normal, teal savings, amber ≥85%, red over;
-always with ₹ amounts; pace marker = % of month elapsed. Ring 118px/11 stroke.
-Bar: selected solid indigo, rest indigo-100, tooltip day+amount. Line: 2.5px indigo,
-12% area, end dot. Donut: 15px stroke, 4px gaps, centre total, legend %.
+Cards radius 20 · padding 18 · list row ≥64px, icon tiles 44×44 r14 semantic tint.
+## 12 Progress bars
+Track 10px (thin variant 6px, list rows) · radius full · animated width 700ms
+ease-out on scroll into view (reduced-motion: final width immediately). Colour
+encodes health: indigo normal, teal savings, amber ≥85%, red over budget
+(≥100%, fill capped at 100%); always paired with the ₹ amounts. Pace marker =
+% of month elapsed. Ring 118px/11 stroke.
+## 13 Charts
+Bar: selected solid indigo, rest indigo-100, tooltip chip day + amount, total
+eyebrow right; tap a bar for its value; bars grow on scroll into view.
+Line/area: 2.5px indigo smooth line, 12% area fill gradient, end dot with value
+label, dashed border-token gridlines, caption axis labels, series chip + delta;
+line draws in on view. Donut: 15px stroke, 4px gaps, centre total, legend right
+with % · ₹ right-aligned tabular; hover/tap segment or legend highlights it.
+Chart cards radius 20 · padding 18. All chart animation ease-out, reduced-motion safe.
 ## 14 Navigation
-Bottom nav 68 + safe area, targets ≥52, centre Add FAB, labels always, active indigo.
-Tabs underline 3px indigo. App bars 56–64; root = large title, detail = back + centred.
+Mobile only — no sidebars, ever. Five destinations maximum; centre slot is the Add
+action, raised as a FAB (60×60, radius 20). Bottom nav height 68 + safe area, tap
+targets ≥52, labels always show, active tab indigo with filled-weight (800) label,
+inactive slate. In-screen tab bar: underline 3px indigo active, slides between tabs.
+Top app bars height 56–64: root = gradient avatar + greeting/title + circle actions
+(bell badge dot for actionable counts only); detail = back chevron + centred title
+17/700 + one action; large = title 22/800 + subtitle + Ask AI pill. Back returns to
+the previous screen; bottom-nav taps reset that tab's stack; Android gesture bar and
+iOS home indicator get safe-area padding.
 Badges only actionable counts. Content bottom padding = nav + safe area + 16.
 ## 15–18 States & feedback
 No dead ends: empty explains + next action; error plain language + one-tap retry;

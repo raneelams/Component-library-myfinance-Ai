@@ -1,19 +1,32 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfButton,
- MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
- MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressRing,
- MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
+import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfBudgetCard, MfButton,
+ MfAppBar, MfBottomNav, MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
+ MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressBar, MfProgressRing,
+ MfRadioCard, MfSearchField, MfSnackbar, MfSegmentedControl, MfSelect, MfSkeleton, MfSpinner, MfSparkline,
  MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
  MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
  MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
-const seg=ref('Expense'), tab=ref('Overview'), sw=ref(true), dlg=ref(false), dlgSuccess=ref(false), sheet=ref(false)
-const savedMsg=ref(''); let savedTimer:ReturnType<typeof setTimeout>|undefined
-const showSnack=(msg:string)=>{savedMsg.value=msg
-  clearTimeout(savedTimer); savedTimer=setTimeout(()=>savedMsg.value='',4500)}
+const seg=ref('Expense'), tab=ref('Reports'), navDemo=ref('home'), sw=ref(true), dlg=ref(false), dlgSuccess=ref(false), sheet=ref(false)
+// 18 toast/snackbar anatomy: dark #131A2E, icon tile, one action, auto-dismiss
+const toast=ref(false), toastMsg=ref(''), toastTone=ref<'success'|'error'|'warning'|'info'|'delete'>('success')
+const toastAction=ref(''), toastTimeout=ref(4000)
+let toastOnAction:(()=>void)|undefined
+const showToast=(msg:string,tone:typeof toastTone.value='success',action='',timeout=4000,onAction?:()=>void)=>{
+  toastMsg.value=msg; toastTone.value=tone; toastAction.value=action; toastTimeout.value=timeout
+  toastOnAction=onAction; toast.value=false
+  requestAnimationFrame(()=>{toast.value=true})}
+const showSnack=(msg:string)=>showToast(msg)
 const onTxnSave=(t:{type:string;amount:number;category:string;note:string})=>{
-  showSnack(`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`)}
-const onDeleteConfirm=()=>{dlg.value=false; showSnack('Transaction deleted · BigBasket −₹1,248')}
+  showToast(`${t.type} saved · ₹${t.amount.toLocaleString('en-IN')} · ${t.category}`,'success','Undo',6000)}
+const onDeleteConfirm=()=>{dlg.value=false
+  showToast('Transaction deleted · BigBasket −₹1,248','delete','Undo',6000,
+    ()=>showToast('Transaction restored · BigBasket −₹1,248'))}
+// 17 banners: dismiss animates out; reset remounts them
+const bannerKey=ref(0), dismissed=ref(0)
+const retrying=ref(false)
+const onRetry=()=>{retrying.value=true
+  setTimeout(()=>{retrying.value=false; showToast('Insights loaded')},900)}
 const amt=ref('1248'), q=ref(''), cat=ref('groceries'), acct=ref('hdfc'), step=ref(2), name=ref('BigBasket')
 const chip=ref('Expenses')
 const catSel=ref('groceries'), defaultAcct=ref('hdfc')
@@ -49,6 +62,34 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
  ['Income','#16A34A'],['Expense','#DC2626'],['Savings / Teal','#0D9488'],['Warning','#D97706'],
  ['Info','#2563EB'],['Violet (AI)','#7C3AED'],['Pink (chart)','#EC4899'],['Text','#0F172A'],
  ['Text 2','#475569'],['Border','#E5E8F0'],['Background','#F5F6FA'],['Surface','#FFFFFF']]
+// 19 token mapping (design-system screenshot): light -> dark, values verified
+// against tokens.css --mf-* equivalents; tap a hex to copy it.
+const tokenMap:[string,string,string,string][]=[
+ ['--bg','#F5F6FA','#0A0E1C','App background'],
+ ['--surface','#FFFFFF','#131A2E','Cards, sheets, nav'],
+ ['--surface-2','#F8F9FC','#171F36','Nested surfaces, inputs'],
+ ['--surface-3','#EFF1F7','#1E2742','Tracks, segmented bg'],
+ ['--text','#0F172A','#F1F5F9','Primary text, amounts'],
+ ['--text-2','#475569','#A8B3C7','Secondary text'],
+ ['--text-3','#94A3B8','#64748B','Captions, placeholders'],
+ ['--border','#E5E8F0','#232C47','Card & divider borders'],
+ ['--primary-600','#4F46E5','#6366F1','Primary action (brightened)'],
+ ['--primary-50','#EEF0FE','#1B1F3D','Tinted surfaces, focus halo'],
+ ['--income','#16A34A','#4ADE80','Credits, positive deltas'],
+ ['--expense','#DC2626','#F87171','Debits, destructive'],
+ ['--savings','#0D9488','#2DD4BF','Goals, auto-save'],
+ ['--warning','#D97706','#FBBF24','Budget alerts'],
+ ['--info','#2563EB','#60A5FA','Neutral notices']]
+const copyHex=async(hex:string)=>{
+  try{await navigator.clipboard.writeText(hex); showToast(`Copied ${hex}`,'info')}
+  catch{showToast(hex,'info')}}
+// Iconography: 51 core icons in design-system screenshot order; extras below
+const coreIcons=['home','chart','wallet','plus','user','bell','search','sliders','arrow-ur','arrow-dr','chev-d','chev-r','eye','eye-off','mail','calendar','tag','card','target','sparkles','check','x','alert','info','trash','pencil','download','copy','sun','moon','filter','more','receipt','trend','shield','coffee','bag','car','briefcase','repeat','lock','zap','heart','utensils','plane','settings','arrow-r','fingerprint','faceid','laptop','play'] as const
+const extraIcons=mfIconNames.filter(n=>!(coreIcons as readonly string[]).includes(n))
+const selectedIcon=ref<string>('home')
+const copyIcon=async(name:string)=>{selectedIcon.value=name
+  try{await navigator.clipboard.writeText(name); showToast(`Copied '${name}'`,'info')}
+  catch{showToast(name,'info')}}
 </script>
 <template>
 <section class="spec"><h2><span class="no">01</span>Colour</h2>
@@ -201,12 +242,8 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <p class="desc" style="margin:0">Never stack dialogs. One decision per dialog; body copy states the
    consequence in one sentence.</p></div>
  <MfAddTransactionSheet v-model="sheet" @save="onTxnSave"/>
- <Transition name="mf-snackbar-up">
- <div v-if="savedMsg" class="mf-snackbar mf-snackbar--fixed" role="status">
-  <MfIcon name="check" :size="18"/>{{savedMsg}}
-  <button type="button" style="margin-left:auto;background:none;border:0;cursor:pointer;color:#A5A9F6;font:800 14px var(--mf-font)"
-   @click="savedMsg=''">Undo</button></div>
- </Transition>
+ <MfSnackbar v-model="toast" :message="toastMsg" :tone="toastTone"
+  :action-label="toastAction" :timeout="toastTimeout" @action="toastOnAction?.()"/>
  <MfDialog :open="dlg" tone="danger" icon="trash" title="Delete this transaction?" confirm="Delete"
   body="“BigBasket −₹1,248” will be removed and your December totals will update. This can’t be undone."
   @close="dlg=false" @confirm="onDeleteConfirm"/>
@@ -214,55 +251,183 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   body="₹5,000 added to Emergency Fund. You’re now at 72% of your goal."
   @close="dlgSuccess=false" @confirm="dlgSuccess=false"/></section>
 
-<section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 18 · border + shadow-sm</span></h2>
+<section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 18 · list row ≥64px</span></h2>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px">
+  <MfAccountCard name="HDFC Bank" last4="4821" balance="₹98,240.18" delta="▲ ₹12,400 this month"/>
+  <MfBudgetCard label="Food budget" spent="₹5,520" budget="₹6,000" :percent="92" note="₹480 left · 6 days to go"/>
+  <div class="mf-card mf-list-card">
+   <MfTransactionRow title="Interest credit" meta="Savings · Today" amount="+₹1,240" kind="income" icon="arrow-ur" tint="green"/>
+   <MfTransactionRow title="Swiggy" meta="Food · Yesterday" amount="−₹486" icon="utensils" tint="pink"/>
+   <MfTransactionRow title="Settings row" meta="Chevron = navigates" icon="sun" tint="grey" chevron/>
+  </div></div>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:14px">
   <MfSummaryCard hero label="Free to spend · Dec" value="₹22,359" sub="Income − expenses − savings − investments"/>
-  <MfAccountCard name="HDFC Bank" last4="4821" balance="₹98,240.18" delta="▲ ₹12,400 this month"/>
   <MfGoalCard title="Emergency Fund" saved="₹1,44,000" target="₹2,00,000" :percent="72"/></div>
- <div class="mf-card" style="padding:4px 0;height:fit-content">
-  <MfTransactionRow title="Swiggy" meta="Food · Yesterday" amount="−₹486" icon="utensils"/>
+ <div class="mf-card mf-list-card" style="height:fit-content">
   <MfTransactionRow title="Salary — TCS" meta="Income · 1 Dec" amount="+₹75,000" kind="income" icon="briefcase"/>
   <MfTransactionRow title="BigBasket" meta="Groceries · Today" amount="−₹1,248" icon="bag"/>
   <MfTransactionRow title="SIP — Index Fund" meta="Investments · 5 Dec" amount="−₹10,000" kind="savings" icon="chart"/>
  </div></div></section>
 
-<section class="spec"><h2><span class="no">12–13</span>Progress &amp; charts</h2>
- <p class="desc">Budget bar with pace marker (where you should be by today). Chart palette: indigo, teal, amber, pink, violet, blue, slate.</p>
+<section class="spec"><h2><span class="no">12</span>Progress bars <span class="anno">track 10px · radius full · animated width</span></h2>
+ <p class="desc">Colour encodes health: indigo normal, teal savings, amber ≥85%, red over
+  budget. Always paired with the ₹ amounts.</p>
+ <div class="mf-progress-list" style="max-width:720px">
+  <MfProgressBar label="Groceries" :value="4120" :max="8000" value-label="₹4,120 / ₹8,000"/>
+  <MfProgressBar label="Emergency Fund" kind="savings" :percent="72" value-label="72% saved"/>
+  <MfProgressBar label="Dining out" :percent="92" value-label="92% · ₹480 left"/>
+  <MfProgressBar label="Shopping" :percent="108" value-label="108% · ₹640 over"/>
+  <MfProgressBar label="Thin variant (list rows)" thin :percent="38" value-label="38%"/>
+ </div>
+ <p class="desc" style="margin-top:22px">Budget bar with pace marker (where you should be by today).</p>
  <div style="display:flex;flex-direction:column;gap:14px;max-width:560px">
   <MfBudgetBar label="Dining out" spent="₹5,520" budget="₹6,000" :percent="92" :pace="90"/>
   <MfBudgetBar label="Groceries" spent="₹8,420" budget="₹12,000" :percent="70" :pace="90"/>
   <MfBudgetBar label="Shopping" spent="₹6,300" budget="₹5,000" :percent="126" :pace="90"/></div>
  <div class="row" style="margin:18px 0"><MfProgressRing :percent="72" label="saved"/><MfSparkline :data="[3,5,4,7,6,9]"/></div>
- <div class="grid2">
-  <section class="mf-chart-card"><MfBarChart :data="[['Mon',1240],['Tue',860],['Wed',1980],['Thu',2840],['Fri',1620],['Sat',2210],['Sun',880]].map(([label,value])=>({label:label as string,value:value as number}))"/></section>
-  <section class="mf-chart-card"><MfDonutChart centre-value="₹41,236" centre-label="Dec spending"
-   :data="[{label:'Food & Groceries',value:14020},{label:'Housing & Bills',value:11546},{label:'Transport',value:7422},{label:'Shopping',value:4948},{label:'Other',value:3300}]"/></section>
-  <section class="mf-chart-card"><MfLineChart :data="[90,96,94,105,112,124]" end-label="₹1,24,580"/></section>
+</section>
+
+<section class="spec"><h2><span class="no">13</span>Chart container — bar <span class="anno">tap a bar for its value</span></h2>
+ <p class="desc">Weekly spending. Selected bar is solid indigo; the rest are indigo-100. Tooltip chip states day + amount.</p>
+ <MfBarChart :initial-selected="2" :data="[['Mon',1240],['Tue',860],['Wed',1980],['Thu',2840],['Fri',1620],['Sat',2210],['Sun',880]].map(([label,value])=>({label:label as string,value:value as number}))"/>
+ <div class="grid2" style="margin-top:28px">
+  <section class="mf-chart-card">
+   <h3 class="mf-chart-title">Chart container — line / area <span class="anno">balance trend · 30 days</span></h3>
+   <p class="mf-chart-desc">2.5px indigo line, 12% area fill, end-point dot with value label. Gridlines are border-token dashed, labels caption size.</p>
+   <MfLineChart :data="[90,91.5,94,100,104.5,106.5,110,112.5,118,121.5,124.58]" end-label="₹1,24,580"
+    :x-labels="['1 Dec','15 Dec','31 Dec']"
+    :y-labels="[{value:90,label:'₹90k'},{value:110,label:'₹1.1L'},{value:130,label:'₹1.3L'}]"
+    series-label="Balance" delta-label="+34.2% this month"/></section>
+  <section class="mf-chart-card">
+   <h3 class="mf-chart-title">Chart container — donut <span class="anno">category share · centre total</span></h3>
+   <p class="mf-chart-desc">15px stroke, 4px gaps between segments, legend right with percentages right-aligned in tabular numerals.</p>
+   <MfDonutChart centre-value="₹41,236" centre-label="Dec spending"
+    :data="[{label:'Food & Groceries',value:14020},{label:'Housing & Bills',value:11546},{label:'Transport',value:7422},{label:'Shopping',value:4948},{label:'Other',value:3300}]"/></section>
  </div></section>
 
-<section class="spec"><h2><span class="no">14</span>Navigation</h2>
- <p class="desc">Tabs with indigo underline; bottom nav 68px + safe-area, centre + FAB (see Screens tab for the live nav).</p>
- <MfTabs v-model="tab" :tabs="['Overview','Budgets','Goals','Reports']"/></section>
+<section class="spec"><h2 style="font-size:26px"><span class="no" style="background:var(--mf-primary-600);color:#fff">14</span>Navigation<span class="mf-nav-pill">MOBILE ONLY — NO SIDEBARS, EVER</span></h2>
+ <p class="desc">Five destinations maximum. The centre slot is the Add action, raised as a FAB. Active tab is indigo with a filled-weight label; inactive tabs are slate. Labels always show — icon-only nav fails first-time users.</p>
+ <div class="grid2">
+  <div class="mf-card" style="padding:18px">
+   <h3 class="mf-chart-title">Bottom navigation <span class="anno">height 68 + safe area · tap targets ≥52</span></h3>
+   <p class="mf-chart-desc">Tap the tabs — the active state moves. In the app this bar is fixed and content scrolls beneath it.</p>
+   <div class="mf-nav-demo">
+    <div class="mf-nav-demo__screen">{{ {home:'Home',insights:'Insights',accounts:'Accounts',profile:'Profile'}[navDemo] }} screen</div>
+    <MfBottomNav static v-model="navDemo" @add="sheet=true" :items="[
+     {value:'home',label:'Home',icon:'home'},{value:'insights',label:'Insights',icon:'chart'},
+     {value:'accounts',label:'Accounts',icon:'wallet'},{value:'profile',label:'Profile',icon:'user'}]"/>
+   </div>
+   <h3 class="mf-chart-title" style="margin-top:26px">Tab bar (in-screen) <span class="anno">underline 3px · indigo active</span></h3>
+   <MfTabs v-model="tab" :tabs="['Overview','Budgets','Goals','Reports']"/>
+  </div>
+  <div class="mf-card" style="padding:18px">
+   <h3 class="mf-chart-title">Top app bars <span class="anno">height 56–64 · title 22/800 or 17/700 centred</span></h3>
+   <p class="mf-chart-desc">Root screens: large left-aligned title + avatar/actions. Detail screens: back chevron + centred title + one action.</p>
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <MfAppBar framed variant="root" greeting="Good morning" title="Ramesh" avatar-name="Ramesh">
+     <MfIconButton circle icon="search" label="Search"/>
+     <MfIconButton circle icon="bell" label="Notifications" badge-dot/>
+    </MfAppBar>
+    <MfAppBar framed variant="detail" back title="Transaction details" action-icon="pencil" action-label="Edit"/>
+    <MfAppBar framed variant="large" title="Insights" subtitle="December 2026">
+     <button type="button" class="mf-ask-ai"><MfIcon name="sparkles" :size="17"/>Ask AI</button>
+    </MfAppBar>
+   </div>
+   <h3 class="mf-chart-title" style="margin-top:26px">Rules</h3>
+   <ul class="mf-nav-rules">
+    <li>Back always returns to the previous screen; bottom-nav taps reset that tab's stack.</li>
+    <li>Badges only for actionable counts (alerts), never marketing.</li>
+    <li>Android gesture bar and iOS home indicator get safe-area padding — content never hides under them.</li>
+   </ul>
+  </div>
+ </div></section>
 
-<section class="spec"><h2><span class="no">15–18</span>Empty, loading, error &amp; success states</h2>
- <p class="desc">Never a blank screen: every state explains what happened and offers a recovery action.</p>
- <div style="display:flex;flex-direction:column;gap:14px">
+<section class="spec"><h2 style="font-size:26px"><span class="no" style="background:var(--mf-primary-600);color:#fff">15–18</span>States &amp; feedback<span class="mf-nav-pill">EMPTY · LOADING · ERROR · SUCCESS</span></h2>
+ <p class="desc">No dead ends: every empty state explains and offers the next action, every error says what happened and how to recover, every success confirms briefly and gets out of the way.</p>
+ <div class="mf-states-grid">
+  <MfEmptyState icon="receipt" tone="indigo" title="No transactions yet"
+   message="Add your first expense or connect an account and we'll import them automatically."
+   action-label="Add transaction" action-icon="plus" caption="15 · EMPTY — first use" @action="sheet=true"/>
+  <MfEmptyState icon="target" tone="teal" title="No goals yet"
+   message="Set a target — a trip, a laptop, an emergency fund — and AI will plan the monthly saving."
+   action-label="Create a goal" action-variant="secondary"
+   caption="15 · EMPTY — no results variant uses search icon + “Clear filters”"
+   @action="showSnack('Create a goal — AI will plan the monthly saving')"/>
+  <div class="mf-skeleton-card">
+   <h3 class="mf-skeleton-card__title">16 · Loading skeletons</h3>
+   <p class="mf-skeleton-card__anno">shimmer 1.4s · respects reduced-motion</p>
+   <p class="mf-skeleton-card__desc">Skeleton shapes mirror the real layout so content doesn't jump. Shown for &gt;300ms loads only.</p>
+   <MfSkeleton variant="showcase"/>
+   <div class="mf-skeleton-card__foot">
+    <MfSpinner :size="20"/>
+    <p class="mf-skeleton-card__spinner-caption">Inline spinner — button &amp; pull-to-refresh only</p>
+   </div>
+  </div>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
+  <MfEmptyState compact icon="search" tone="neutral" title="No results found"
+   message="Nothing matches your search and filters. Try a different merchant or clear the filters to see everything."
+   action-label="Clear filters" action-variant="secondary" caption="15 · EMPTY — no results"
+   @action="showSnack('Filters cleared')"/>
   <MfOfflineBanner :queued="2"/>
-  <MfBanner kind="warning" title="Budget almost reached">Dining is at 92% of ₹6,000.</MfBanner>
-  <MfBanner kind="success" title="Import completed">86 transactions imported from HDFC statement.</MfBanner>
-  <div class="grid2"><MfEmptyState title="No transactions yet" message="Add your first expense or connect an account."/>
-  <MfErrorState/></div>
-  <MfSkeleton :rows="2"/>
-  <div class="mf-snackbar"><MfIcon name="check" :size="18"/>Transaction saved<span style="margin-left:auto;color:#A5A9F6;font-weight:800">Undo</span></div>
+ </div>
+ <div class="mf-feedback-grid" :key="bannerKey">
+  <div class="mf-feedback-card">
+   <h3 class="mf-feedback-card__title">17 · Error states<span class="anno">banner · inline · full-screen</span></h3>
+   <p class="mf-feedback-card__desc">Plain language, no error codes in the UI. Retry is always one tap.</p>
+   <MfBanner kind="error" title="Couldn't sync HDFC Bank" @dismiss="dismissed++">Last updated 2 hours ago. Check your connection and try again.</MfBanner>
+   <MfBanner kind="warning" title="Budget almost reached" @dismiss="dismissed++">Dining is at 92% of ₹6,000 with 6 days left in December.</MfBanner>
+   <MfBanner kind="info" title="Statement ready" @dismiss="dismissed++">Your December statement will be available on 1 January.</MfBanner>
+   <button v-if="dismissed" type="button" class="mf-feedback-reset"
+    @click="bannerKey++;dismissed=0">Reset banners</button>
+   <MfErrorState framed :loading="retrying"
+    body="We couldn't load your insights. Your data is safe — this is on us." @retry="onRetry"/>
+  </div>
+  <div class="mf-feedback-card">
+   <h3 class="mf-feedback-card__title">18 · Success notifications<span class="anno">toast 4s · snackbar with Undo · banner</span></h3>
+   <p class="mf-feedback-card__desc">Toasts confirm and auto-dismiss; destructive actions get a snackbar with Undo instead of a confirmation dialog where possible.</p>
+   <MfBanner kind="success" title="Goal reached 🎉" @dismiss="dismissed++">Emergency Fund hit ₹1,44,000 — 72% of your target.</MfBanner>
+   <div class="mf-toast-btns">
+    <MfButton variant="success" @click="showToast('Goal reached · Emergency Fund at 72%')">
+     <MfIcon name="check" :size="18"/>Show success toast</MfButton>
+    <MfButton variant="outline" @click="showToast('Transaction deleted · BigBasket −₹1,248','delete','Undo',6000,()=>showToast('Transaction restored · BigBasket −₹1,248'))">Show Undo snackbar</MfButton>
+    <MfButton variant="outline" @click="showToast('Couldn\'t sync HDFC Bank','error','Retry',6000,()=>showToast('HDFC Bank synced'))">Show error toast</MfButton>
+   </div>
+   <p class="mf-anatomy-eyebrow">ANATOMY</p>
+   <ul class="mf-anatomy">
+    <li>Dark surface (<code>#131A2E</code>) in both themes, radius 16, floats 18px above the safe area.</li>
+    <li>Semantic icon tile 34×34; message 14/600, one line where possible.</li>
+    <li>Optional single action (Undo / View) in indigo-300; never two actions.</li>
+    <li>Announced politely to screen readers; never blocks input.</li>
+   </ul>
+  </div>
  </div></section>
 
 <section class="spec"><h2><span class="no">19</span>Dark mode tokens</h2>
  <p class="desc">Same components, swapped tokens. Use the moon toggle (top right) — it switches BOTH the CSS tokens and the Vuetify theme together.</p>
  <div class="row"><MfButton>Primary</MfButton><MfButton variant="secondary">Secondary</MfButton>
- <MfButton variant="outline">Outline</MfButton><span class="mf-cat-chip">Chip</span></div></section>
+ <MfButton variant="outline">Outline</MfButton><span class="mf-cat-chip">Chip</span></div>
+ <h3 class="mf-token-map__title">Token mapping <span class="anno">light → dark</span></h3>
+ <p class="desc mf-token-map__desc">Contrast: body text ≥ 7:1, secondary ≥ 4.5:1, semantic colours ≥ 4.5:1 on their tint backgrounds in both themes.</p>
+ <div class="mf-token-map__scroll"><table class="mf-token-map">
+  <thead><tr><th>TOKEN</th><th>LIGHT</th><th>DARK</th><th>USED FOR</th></tr></thead>
+  <tbody><tr v-for="[token,light,dark,used] in tokenMap" :key="token">
+   <td class="mf-token-map__token">{{token}}</td>
+   <td><button type="button" class="mf-token-map__hex" :aria-label="`Copy ${light}`" @click="copyHex(light)"><i :style="{background:light}"/>{{light}}</button></td>
+   <td><button type="button" class="mf-token-map__hex" :aria-label="`Copy ${dark}`" @click="copyHex(dark)"><i :style="{background:dark}"/>{{dark}}</button></td>
+   <td class="mf-token-map__used">{{used}}</td></tr></tbody>
+ </table></div></section>
 
-<section class="spec"><h2><span class="no">Icons</span>Iconography <span class="anno">{{mfIconNames.length}} icons · 24px grid · stroke 1.8</span></h2>
- <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px;text-align:center">
-  <span v-for="n in mfIconNames" :key="n" class="mf-caption"><MfIcon :name="n" style="display:block;margin:0 auto 5px"/>{{n}}</span>
- </div></section>
+<section class="spec"><h2><span class="no">Icons</span>Iconography <span class="anno">{{mfIconNames.length}} icons · 24px grid · stroke 1.8 · tap to copy name</span></h2>
+ <div class="mf-icon-grid-card"><div class="mf-icon-grid">
+  <button v-for="n in coreIcons" :key="n" type="button" class="mf-icon-grid__tile"
+   :class="{'is-selected':selectedIcon===n}" :aria-label="`Copy icon name ${n}`" @click="copyIcon(n)">
+   <MfIcon :name="n"/><span>{{n}}</span></button>
+ </div></div>
+ <h3 class="mf-icon-grid__extra-title">Additional icons <span class="anno">{{extraIcons.length}} more in the library</span></h3>
+ <div class="mf-icon-grid-card"><div class="mf-icon-grid">
+  <button v-for="n in extraIcons" :key="n" type="button" class="mf-icon-grid__tile"
+   :class="{'is-selected':selectedIcon===n}" :aria-label="`Copy icon name ${n}`" @click="copyIcon(n)">
+   <MfIcon :name="n"/><span>{{n}}</span></button>
+ </div></div></section>
 </template>
