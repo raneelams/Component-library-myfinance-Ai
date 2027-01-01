@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfBudgetCard, MfButton,
  MfAppBar, MfBottomNav, MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
  MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressBar, MfProgressRing,
- MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
+ MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSpinner, MfSparkline,
  MfStepper, MfSummaryCard, MfSwitch, MfTabs, MfTextField, MfTransactionRow,
  MfDateField, MfDateRangeField, MfMonthSelector, addDays, monthEnd, monthStart, shiftMonth,
  MfAccountCard, mfIconNames, type MfDateRange } from '../ui'
@@ -305,15 +305,37 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   </div>
  </div></section>
 
-<section class="spec"><h2><span class="no">15–18</span>Empty, loading, error &amp; success states</h2>
- <p class="desc">Never a blank screen: every state explains what happened and offers a recovery action.</p>
- <div style="display:flex;flex-direction:column;gap:14px">
+<section class="spec"><h2 style="font-size:26px"><span class="no" style="background:var(--mf-primary-600);color:#fff">15–18</span>States &amp; feedback<span class="mf-nav-pill">EMPTY · LOADING · ERROR · SUCCESS</span></h2>
+ <p class="desc">No dead ends: every empty state explains and offers the next action, every error says what happened and how to recover, every success confirms briefly and gets out of the way.</p>
+ <div class="mf-states-grid">
+  <MfEmptyState icon="receipt" tone="indigo" title="No transactions yet"
+   message="Add your first expense or connect an account and we'll import them automatically."
+   action-label="Add transaction" action-icon="plus" caption="15 · EMPTY — first use" @action="sheet=true"/>
+  <MfEmptyState icon="target" tone="teal" title="No goals yet"
+   message="Set a target — a trip, a laptop, an emergency fund — and AI will plan the monthly saving."
+   action-label="Create a goal" action-variant="secondary"
+   caption="15 · EMPTY — no results variant uses search icon + “Clear filters”"
+   @action="showSnack('Create a goal — AI will plan the monthly saving')"/>
+  <div class="mf-skeleton-card">
+   <h3 class="mf-skeleton-card__title">16 · Loading skeletons</h3>
+   <p class="mf-skeleton-card__anno">shimmer 1.4s · respects reduced-motion</p>
+   <p class="mf-skeleton-card__desc">Skeleton shapes mirror the real layout so content doesn't jump. Shown for &gt;300ms loads only.</p>
+   <MfSkeleton variant="showcase"/>
+   <div class="mf-skeleton-card__foot">
+    <MfSpinner :size="20"/>
+    <p class="mf-skeleton-card__spinner-caption">Inline spinner — button &amp; pull-to-refresh only</p>
+   </div>
+  </div>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
+  <MfEmptyState compact icon="search" tone="neutral" title="No results found"
+   message="Nothing matches your search and filters. Try a different merchant or clear the filters to see everything."
+   action-label="Clear filters" action-variant="secondary" caption="15 · EMPTY — no results"
+   @action="showSnack('Filters cleared')"/>
   <MfOfflineBanner :queued="2"/>
   <MfBanner kind="warning" title="Budget almost reached">Dining is at 92% of ₹6,000.</MfBanner>
   <MfBanner kind="success" title="Import completed">86 transactions imported from HDFC statement.</MfBanner>
-  <div class="grid2"><MfEmptyState title="No transactions yet" message="Add your first expense or connect an account."/>
-  <MfErrorState/></div>
-  <MfSkeleton :rows="2"/>
+  <MfErrorState/>
   <div class="mf-snackbar"><MfIcon name="check" :size="18"/>Transaction saved<span style="margin-left:auto;color:#A5A9F6;font-weight:800">Undo</span></div>
  </div></section>
 
