@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfButton,
+import { MfAddTransactionSheet, MfAmountField, MfAvatar, MfBadge, MfBanner, MfBarChart, MfBudgetBar, MfBudgetCard, MfButton,
  MfCategoryGrid, MfChip, MfDialog, MfDonutChart, MfEmptyState, MfErrorState, MfFab,
  MfGoalCard, MfIcon, MfIconButton, MfLineChart, MfOfflineBanner, MfProgressRing,
  MfRadioCard, MfSearchField, MfSegmentedControl, MfSelect, MfSkeleton, MfSparkline,
@@ -214,13 +214,19 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   body="₹5,000 added to Emergency Fund. You’re now at 72% of your goal."
   @close="dlgSuccess=false" @confirm="dlgSuccess=false"/></section>
 
-<section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 18 · border + shadow-sm</span></h2>
+<section class="spec"><h2><span class="no">11</span>Cards &amp; lists <span class="anno">radius 20 · padding 20 · border + shadow-sm</span></h2>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px">
+  <MfAccountCard name="HDFC Bank" last4="4821" balance="₹98,240.18" delta="▲ ₹12,400 this month"/>
+  <MfBudgetCard label="Food budget" spent="₹5,520" budget="₹6,000" :percent="92" note="₹480 left · 6 days to go"/>
+  <div class="mf-card mf-list-card">
+   <MfTransactionRow title="Interest credit" meta="Savings · Today" amount="+₹1,240" kind="income" icon="arrow-ur" tint="green"/>
+   <MfTransactionRow title="Swiggy" meta="Food · Yesterday" amount="−₹486" icon="utensils" tint="pink"/>
+   <MfTransactionRow title="Settings row" meta="Chevron = navigates" icon="sun" tint="grey" chevron/>
+  </div></div>
  <div class="grid2"><div style="display:flex;flex-direction:column;gap:14px">
   <MfSummaryCard hero label="Free to spend · Dec" value="₹22,359" sub="Income − expenses − savings − investments"/>
-  <MfAccountCard name="HDFC Bank" last4="4821" balance="₹98,240.18" delta="▲ ₹12,400 this month"/>
   <MfGoalCard title="Emergency Fund" saved="₹1,44,000" target="₹2,00,000" :percent="72"/></div>
- <div class="mf-card" style="padding:4px 0;height:fit-content">
-  <MfTransactionRow title="Swiggy" meta="Food · Yesterday" amount="−₹486" icon="utensils"/>
+ <div class="mf-card mf-list-card" style="height:fit-content">
   <MfTransactionRow title="Salary — TCS" meta="Income · 1 Dec" amount="+₹75,000" kind="income" icon="briefcase"/>
   <MfTransactionRow title="BigBasket" meta="Groceries · Today" amount="−₹1,248" icon="bag"/>
   <MfTransactionRow title="SIP — Index Fund" meta="Investments · 5 Dec" amount="−₹10,000" kind="savings" icon="chart"/>
