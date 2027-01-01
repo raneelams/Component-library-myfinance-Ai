@@ -40,6 +40,7 @@ watch(() => props.open, async (open) => {
 onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 </script>
 <template>
+  <Transition name="mf-dialog-overlay">
   <div v-if="open" class="mf-scrim mf-dialog-scrim" @click.self="$emit('close')">
     <section ref="card" class="mf-dialog" tabindex="-1" :role="tone === 'danger' ? 'alertdialog' : 'dialog'"
       aria-modal="true" :aria-labelledby="titleId" :aria-describedby="body ? bodyId : undefined">
@@ -54,4 +55,5 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
       </div>
     </section>
   </div>
+  </Transition>
 </template>

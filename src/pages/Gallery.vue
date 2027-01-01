@@ -201,11 +201,12 @@ const swatches:[string,string][]=[['Primary 600','#4F46E5'],['Primary 700','#433
   <p class="desc" style="margin:0">Never stack dialogs. One decision per dialog; body copy states the
    consequence in one sentence.</p></div>
  <MfAddTransactionSheet v-model="sheet" @save="onTxnSave"/>
- <div v-if="savedMsg" class="mf-snackbar" role="status"
-  style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:min(430px,calc(100vw - 32px))">
+ <Transition name="mf-snackbar-up">
+ <div v-if="savedMsg" class="mf-snackbar mf-snackbar--fixed" role="status">
   <MfIcon name="check" :size="18"/>{{savedMsg}}
   <button type="button" style="margin-left:auto;background:none;border:0;cursor:pointer;color:#A5A9F6;font:800 14px var(--mf-font)"
    @click="savedMsg=''">Undo</button></div>
+ </Transition>
  <MfDialog :open="dlg" tone="danger" icon="trash" title="Delete this transaction?" confirm="Delete"
   body="“BigBasket −₹1,248” will be removed and your December totals will update. This can’t be undone."
   @close="dlg=false" @confirm="onDeleteConfirm"/>

@@ -38,6 +38,7 @@ const label = computed(() => formatMonth(props.modelValue))
     </button>
     <template v-if="open">
       <div class="mf-pop-scrim" @click="open = false" />
+      <Transition name="mf-menu-pop">
       <div class="mf-pop mf-pop--month" role="dialog" aria-label="Choose month">
         <div class="mf-cal__head">
           <button type="button" class="mf-cal__nav" aria-label="Previous year" @click="year--">
@@ -53,6 +54,7 @@ const label = computed(() => formatMonth(props.modelValue))
             @click="pick(i)">{{ m }}</button>
         </div>
       </div>
+      </Transition>
     </template>
   </div>
 </template>

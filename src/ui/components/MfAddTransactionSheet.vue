@@ -93,6 +93,7 @@ watch(
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 <template>
+  <Transition name="mf-sheet-overlay">
   <div
     v-if="modelValue"
     class="mf-scrim mf-addtxn-scrim"
@@ -145,4 +146,5 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <MfButton variant="ghost" block class="mf-addtxn__cancel" @click="close">Cancel</MfButton>
     </div>
   </div>
+  </Transition>
 </template>

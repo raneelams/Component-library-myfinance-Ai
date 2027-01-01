@@ -64,6 +64,7 @@ defineExpose({ open: () => { if (!props.disabled) toggle() } })
     <span v-else-if="hint" class="mf-field__hint">{{ hint }}</span>
     <template v-if="open">
       <div class="mf-pop-scrim" @click="open = false" />
+      <Transition name="mf-menu-pop">
       <div class="mf-pop" role="dialog" :aria-label="label || 'Choose date range'">
         <div class="mf-pop__range-label">{{ draftLabel }}</div>
         <MfCalendar range :model-value="draft.start"
@@ -74,6 +75,7 @@ defineExpose({ open: () => { if (!props.disabled) toggle() } })
           <button type="button" class="mf-btn mf-btn--primary mf-btn--xs" @click="apply">Apply</button>
         </div>
       </div>
+      </Transition>
     </template>
   </div>
 </template>

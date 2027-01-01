@@ -53,6 +53,11 @@ One outline set, 24px grid, 1.8 stroke, round caps/joins; 18 inline / 24 default
 28 FAB-hero; inherit currentColor; category tiles tint semantically; never mix
 filled + outline in one row. AI content always carries the sparkles tag.
 ## Shell, motion, a11y
-Canvas 390×844, fluid 320–430, gutter 20. Motion 200–320ms ease-out sheets/dialogs,
-tab crossfade, no decorative animation, prefers-reduced-motion. Targets ≥48
+Canvas 390×844, fluid 320–430, gutter 20. Popup motion, one family everywhere:
+tokens --mf-motion-fast 160ms / --mf-motion-base 240ms / --mf-motion-sheet 320ms,
+--mf-ease-out cubic-bezier(.16,1,.3,1) enter, --mf-ease-in cubic-bezier(.7,0,.84,0)
+exit, --mf-ease-standard cubic-bezier(.2,0,0,1) backdrop. Sheets slide up/down +
+backdrop fade, dialogs fade + scale .96, menus/calendars fade + -4px + scale .98,
+snackbar slide-up/fade; exit animations always play. Tab crossfade, no decorative
+animation, prefers-reduced-motion removes transforms. Targets ≥48
 (44 absolute min), visible pressed + focus ring, dynamic type to 130%.

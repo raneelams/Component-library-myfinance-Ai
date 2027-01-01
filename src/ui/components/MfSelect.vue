@@ -43,6 +43,7 @@ const choose = (value: string) => { emit('update:modelValue', value); open.value
     <span v-if="error" class="mf-field__error">{{ error }}</span>
     <template v-if="open">
       <div class="mf-pop-scrim" @click="open = false" />
+      <Transition name="mf-menu-pop">
       <div class="mf-select-menu" role="listbox" :aria-label="label">
         <button v-for="o in options" :key="o.value" type="button" role="option"
           :aria-selected="o.value === modelValue" class="mf-select-option"
@@ -54,6 +55,7 @@ const choose = (value: string) => { emit('update:modelValue', value); open.value
           <MfIcon v-if="o.value === modelValue" name="check" :size="20" class="mf-select-option__check" />
         </button>
       </div>
+      </Transition>
     </template>
   </div>
 </template>

@@ -322,3 +322,58 @@ textarea.mf-input{height:auto;min-height:96px;padding:14px 16px;resize:vertical}
 @media(hover:hover) and (pointer:fine){
  .mf-btn--danger-soft:not(:disabled):hover{filter:brightness(.97);transform:none}
 }
+
+/* === Popup motion system (Ramesh: ease in/out everywhere, one family) ===
+   Tokens: --mf-motion-fast 160 / --mf-motion-base 240 / --mf-motion-sheet 320,
+   --mf-ease-out (enter) / --mf-ease-in (exit) / --mf-ease-standard (backdrop).
+   Vue <Transition> names: mf-sheet-overlay, mf-dialog-overlay, mf-menu-pop,
+   mf-snackbar-up (+ mf-v-sheet / mf-v-snackbar for Vuetify overlays). */
+/* bottom sheet: backdrop fade + sheet slide-up; exit slides down */
+.mf-sheet-overlay-enter-active{transition:opacity var(--mf-motion-base) var(--mf-ease-standard)}
+.mf-sheet-overlay-leave-active{transition:opacity var(--mf-motion-base) var(--mf-ease-standard);pointer-events:none}
+.mf-sheet-overlay-enter-active .mf-sheet{transition:transform var(--mf-motion-sheet) var(--mf-ease-out)}
+.mf-sheet-overlay-leave-active .mf-sheet{transition:transform var(--mf-motion-base) var(--mf-ease-in)}
+.mf-sheet-overlay-enter-from,.mf-sheet-overlay-leave-to{opacity:0}
+.mf-sheet-overlay-enter-from .mf-sheet,.mf-sheet-overlay-leave-to .mf-sheet{transform:translateY(100%)}
+/* dialog: backdrop fade + card fade/scale .96 + 8px rise; exit reverses */
+.mf-dialog-overlay-enter-active{transition:opacity var(--mf-motion-base) var(--mf-ease-standard)}
+.mf-dialog-overlay-leave-active{transition:opacity var(--mf-motion-fast) var(--mf-ease-standard);pointer-events:none}
+.mf-dialog-overlay-enter-active .mf-dialog{transition:opacity var(--mf-motion-base) var(--mf-ease-out),transform var(--mf-motion-base) var(--mf-ease-out)}
+.mf-dialog-overlay-leave-active .mf-dialog{transition:opacity var(--mf-motion-fast) var(--mf-ease-in),transform var(--mf-motion-fast) var(--mf-ease-in)}
+.mf-dialog-overlay-enter-from,.mf-dialog-overlay-leave-to{opacity:0}
+.mf-dialog-overlay-enter-from .mf-dialog,.mf-dialog-overlay-leave-to .mf-dialog{opacity:0;transform:scale(.96) translateY(8px)}
+/* dropdown / calendar / month popovers: fade + -4px + scale .98 from top */
+.mf-menu-pop-enter-active{transition:opacity var(--mf-motion-fast) var(--mf-ease-out),transform var(--mf-motion-fast) var(--mf-ease-out)}
+.mf-menu-pop-leave-active{transition:opacity var(--mf-motion-fast) var(--mf-ease-in),transform var(--mf-motion-fast) var(--mf-ease-in);pointer-events:none}
+.mf-menu-pop-enter-from,.mf-menu-pop-leave-to{opacity:0;transform:translateY(-4px) scale(.98)}
+.mf-select-menu,.mf-pop{transform-origin:top left}
+/* snackbar: slide-up/fade in, fade/slide out (fixed, centred) */
+.mf-snackbar--fixed{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(20px + env(safe-area-inset-bottom));z-index:var(--mf-z-snackbar);
+  width:min(430px,calc(100vw - 32px))}
+.mf-snackbar-up-enter-active{transition:opacity var(--mf-motion-base) var(--mf-ease-out),transform var(--mf-motion-base) var(--mf-ease-out)}
+.mf-snackbar-up-leave-active{transition:opacity var(--mf-motion-fast) var(--mf-ease-in),transform var(--mf-motion-fast) var(--mf-ease-in);pointer-events:none}
+.mf-snackbar-up-enter-from,.mf-snackbar-up-leave-to{opacity:0;transform:translate(-50%,12px)}
+/* Vuetify overlay transitions (MfBottomSheet / MfSnackbar transition prop) */
+.mf-v-sheet-enter-active{transition:transform var(--mf-motion-sheet) var(--mf-ease-out)}
+.mf-v-sheet-leave-active{transition:transform var(--mf-motion-base) var(--mf-ease-in)}
+.mf-v-sheet-enter-from,.mf-v-sheet-leave-to{transform:translateY(100%)}
+.mf-v-snackbar-enter-active{transition:opacity var(--mf-motion-base) var(--mf-ease-out),transform var(--mf-motion-base) var(--mf-ease-out)}
+.mf-v-snackbar-leave-active{transition:opacity var(--mf-motion-fast) var(--mf-ease-in),transform var(--mf-motion-fast) var(--mf-ease-in)}
+.mf-v-snackbar-enter-from,.mf-v-snackbar-leave-to{opacity:0;transform:translateY(12px)}
+@media(prefers-reduced-motion:reduce){
+  .mf-sheet-overlay-enter-active,.mf-sheet-overlay-leave-active,
+  .mf-sheet-overlay-enter-active .mf-sheet,.mf-sheet-overlay-leave-active .mf-sheet,
+  .mf-dialog-overlay-enter-active,.mf-dialog-overlay-leave-active,
+  .mf-dialog-overlay-enter-active .mf-dialog,.mf-dialog-overlay-leave-active .mf-dialog,
+  .mf-menu-pop-enter-active,.mf-menu-pop-leave-active,
+  .mf-snackbar-up-enter-active,.mf-snackbar-up-leave-active,
+  .mf-v-sheet-enter-active,.mf-v-sheet-leave-active,
+  .mf-v-snackbar-enter-active,.mf-v-snackbar-leave-active{transition:none}
+  .mf-sheet-overlay-enter-from .mf-sheet,.mf-sheet-overlay-leave-to .mf-sheet,
+  .mf-dialog-overlay-enter-from .mf-dialog,.mf-dialog-overlay-leave-to .mf-dialog,
+  .mf-menu-pop-enter-from,.mf-menu-pop-leave-to,
+  .mf-v-sheet-enter-from,.mf-v-sheet-leave-to,
+  .mf-v-snackbar-enter-from,.mf-v-snackbar-leave-to{transform:none}
+  .mf-snackbar-up-enter-from,.mf-snackbar-up-leave-to{transform:translateX(-50%)}
+}

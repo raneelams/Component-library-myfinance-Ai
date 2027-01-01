@@ -37,9 +37,11 @@ defineExpose({ open: () => { if (!props.disabled) open.value = true } })
     <span v-else-if="hint" class="mf-field__hint">{{ hint }}</span>
     <template v-if="open">
       <div class="mf-pop-scrim" @click="open = false" />
+      <Transition name="mf-menu-pop">
       <div class="mf-pop" role="dialog" :aria-label="label || 'Choose date'">
         <MfCalendar :model-value="modelValue" :min="min" :max="max" :today="today" @select="select" />
       </div>
+      </Transition>
     </template>
   </div>
 </template>
